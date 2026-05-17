@@ -1,0 +1,398 @@
+/* ===========================================================
+   AddPassenger / Profile / Form shared styles
+   Uses CSS variables from index.css
+   =========================================================== */
+
+/* -- Passenger list ----------------------------------------- */
+.passenger-text {
+    text-align: center;
+    margin: 60px auto 40px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.passenger-card {
+    background-color: var(--surface);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 12px 5%;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    padding: 4px 0;
+}
+
+.passenger-card-left  { margin: 14px 0 14px 20px; flex: 1; }
+.passenger-card-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    flex-shrink: 0;
+}
+
+.passenger-card-right button {
+    border: none;
+    border-radius: var(--radius);
+    height: 36px;
+    padding: 0 16px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.passenger-email        { display: flex; align-items: center; gap: 6px; }
+.passenger-email h3     { margin: 0; font-size: 0.95rem; }
+
+/* -- Action buttons ----------------------------------------- */
+.update-passenger-button {
+    background-color: var(--sea);
+    color: #fff;
+}
+.update-passenger-button:hover { background-color: var(--sea-h); }
+
+.delete-passenger-button {
+    background-color: #7f1d1d;
+    color: #fca5a5;
+}
+.delete-passenger-button:hover { background-color: #991b1b; }
+
+.add-passenger-button {
+    display: block;
+    margin: 32px auto 48px;
+    background-color: #14532d;
+    color: #86efac;
+    height: 48px;
+    padding: 0 32px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: var(--radius);
+}
+.add-passenger-button:hover { background-color: #166534; }
+
+/* -- Form container ----------------------------------------- */
+.add-passenger-form {
+    width: min(560px, 90%);
+    margin: 40px auto 24px;
+    padding: 24px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.add-passenger-form input {
+    width: 100%;
+    height: 48px;
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0 14px;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.add-passenger-form input:focus { border-color: var(--primary); }
+
+/* Side-by-side inputs */
+.social-media-inputs {
+    display: flex;
+    gap: 10px;
+}
+.social-media-inputs input { flex: 1; }
+
+/* -- Form submit / cancel button row ----------------------- */
+.form-btn-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+/* Primary form action button */
+.add-passenger-form-button {
+    background-color: var(--primary);
+    color: #fff;
+    height: 44px;
+    padding: 0 28px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+}
+.add-passenger-form-button:hover { background-color: var(--primary-h); }
+
+/* Secondary / cancel variant */
+.add-passenger-form-button.btn-secondary {
+    background-color: var(--surface-2);
+    color: var(--text-muted);
+}
+.add-passenger-form-button.btn-secondary:hover { background-color: #3e3e4d; color: var(--text); }
+
+.form-page-title { margin-top: 48px; }
+
+/* -- Avatar Picker ------------------------------------------ */
+.avatar-picker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 4px 0 8px;
+}
+
+/* Empty state */
+.avatar-placeholder {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 2px dashed var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    background: transparent;
+    padding: 0;
+    height: 110px;
+    width: 110px;
+    transition: border-color 0.2s, color 0.2s;
+}
+.avatar-placeholder:hover { border-color: var(--sea); color: var(--sea); transform: none; }
+.avatar-placeholder svg   { width: 34px; height: 34px; stroke: currentColor; }
+
+/* Error */
+.avatar-error {
+    color: var(--danger);
+    font-size: 0.82rem;
+    text-align: center;
+    margin: 4px 0 8px;
+    max-width: 420px;
+}
+
+/* -- Crop editor -------------------------------------------- */
+.avatar-crop-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.avatar-crop-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 0;
+    text-align: center;
+}
+
+.avatar-size-info {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.avatar-crop-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    cursor: crosshair;
+    box-shadow: 0 0 0 1px var(--border);
+    /* max-width so it never overflows narrow screens */
+    max-width: 100%;
+}
+
+/* -- Bounding box ------------------------------------------- */
+.crop-box {
+    position: absolute;
+    box-sizing: border-box;
+    border: 2px solid rgba(255,255,255,0.9);
+    cursor: move;
+    border-radius: 0;
+}
+
+/* Circular guide inside box */
+.crop-circle-guide {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px dashed rgba(255,255,255,0.55);
+    pointer-events: none;
+}
+
+/* Rule-of-thirds grid lines */
+.crop-grid-line {
+    position: absolute;
+    background: rgba(255,255,255,0.18);
+    pointer-events: none;
+}
+.crop-grid-h1 { top: 33.33%; left: 0; right: 0; height: 1px; }
+.crop-grid-h2 { top: 66.66%; left: 0; right: 0; height: 1px; }
+.crop-grid-v1 { left: 33.33%; top: 0; bottom: 0; width: 1px; }
+.crop-grid-v2 { left: 66.66%; top: 0; bottom: 0; width: 1px; }
+
+/* Corner handles */
+.crop-handle {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    border-radius: 2px;
+    z-index: 2;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.4);
+}
+.crop-handle-tl { top: -7px;  left: -7px;  cursor: nwse-resize; }
+.crop-handle-tr { top: -7px;  right: -7px; cursor: nesw-resize; }
+.crop-handle-bl { bottom: -7px; left: -7px;  cursor: nesw-resize; }
+.crop-handle-br { bottom: -7px; right: -7px; cursor: nwse-resize; }
+
+/* -- Crop action buttons ------------------------------------ */
+.avatar-crop-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.avatar-btn {
+    height: 38px;
+    padding: 0 20px;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.avatar-btn-confirm {
+    background-color: var(--sea);
+    color: #fff;
+}
+.avatar-btn-confirm:hover { background-color: var(--sea-h); }
+
+.avatar-btn-cancel {
+    background-color: var(--surface-2);
+    color: var(--text-muted);
+}
+.avatar-btn-cancel:hover { background-color: #3e3e4d; color: var(--text); }
+
+/* -- Done state --------------------------------------------- */
+.avatar-done {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar-done-ring {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--primary);
+    box-shadow: 0 0 0 4px rgba(76,110,245,0.2);
+}
+
+.avatar-done-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.avatar-btn-change {
+    background-color: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+.avatar-btn-change:hover { background-color: #3e3e4d; color: var(--text); }
+
+/* ===========================================================
+   Profile page
+   =========================================================== */
+.profile-banner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 28px 5% 20px;
+    padding: 22px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.profile-avatar { flex-shrink: 0; }
+
+.profile-avatar-img {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary);
+}
+
+.profile-avatar-placeholder {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 2px;
+}
+
+.profile-name { color: var(--text); margin: 0 0 4px; font-size: 1.35rem; font-weight: 700; }
+.profile-sub  { color: var(--text-muted); margin: 2px 0; font-size: 0.88rem; }
+
+.profile-info-card {
+    background: var(--surface);
+    margin: 0 5% 20px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 22px;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+}
+.profile-row:last-child { border-bottom: none; }
+.profile-row span:first-child { color: var(--text-muted); }
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 22px;
+}
+
+.profile-actions button {
+    height: 38px;
+    padding: 0 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: var(--radius);
+}
+.profile-actions button:hover { opacity: 0.88; transform: none; }
+
+/* Upgrade section */
+.upgrade-section {
+    margin: 0 5% 24px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+.upgrade-section h3 { margin: 0 0 14px; font-size: 1rem; }

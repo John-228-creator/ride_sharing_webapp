@@ -1,0 +1,191 @@
+/* ------------------------------------------------------------------ */
+/* LocationPicker   map + geocode input component                      */
+/* ------------------------------------------------------------------ */
+
+.location-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+}
+
+/* ---- text input row ---- */
+.lp-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.lp-search-icon {
+    position: absolute;
+    left: 10px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    pointer-events: none;
+}
+.lp-search-icon--btn {
+    pointer-events: auto;
+    cursor: pointer;
+    transition: color 0.15s ease;
+    z-index: 1;
+}
+.lp-search-icon--btn:hover { color: var(--primary); }
+
+.lp-input-wrap .lp-input {
+    width: 100%;
+    padding: 9px 36px 9px 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.15s ease;
+    box-sizing: border-box;
+}
+
+.lp-input:focus {
+    border-color: var(--primary);
+}
+
+.lp-clear {
+    position: absolute;
+    right: 32px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    transition: color 0.1s ease;
+}
+.lp-clear:hover { color: var(--text); }
+
+/* spinning indicator */
+.lp-spinner {
+    position: absolute;
+    right: 30px;
+    width: 13px;
+    height: 13px;
+    border: 2px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: lp-spin 0.6s linear infinite;
+}
+@keyframes lp-spin { to { transform: rotate(360deg); } }
+
+/* ---- autocomplete dropdown ---- */
+.lp-suggestions {
+    list-style: none;
+    margin: 0;
+    padding: 4px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 1100;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.lp-suggestion {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    color: var(--text);
+    transition: background 0.1s ease;
+    line-height: 1.4;
+}
+.lp-suggestion:hover {
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+.lp-suggestion span {
+    flex: 1;
+    min-width: 0;
+    word-break: break-word;
+}
+
+
+/* map toggle button   rightmost icon in the input row */
+.lp-map-toggle {
+    position: absolute;
+    right: 8px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+.lp-map-toggle:hover       { color: var(--text); background: rgba(255,255,255,0.06); }
+.lp-map-toggle--active     { color: var(--primary); }
+.lp-map-toggle--active:hover { color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); }
+
+/* section divider between DB suggestions and Nominatim results */
+.lp-divider {
+    list-style: none;
+    padding: 4px 12px 2px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    margin-top: 2px;
+    pointer-events: none;
+    user-select: none;
+}
+/* ---- map container ---- */
+.lp-map-wrap {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-top: 2px;
+}
+
+.lp-map {
+    height: 260px;
+    width: 100%;
+    cursor: crosshair;
+}
+
+/* ---- custom map pin ---- */
+.lp-pin-container {
+    background: none !important;
+    border: none !important;
+}
+
+.lp-pin {
+    width: 20px;
+    height: 20px;
+    background: var(--primary, #6366f1);
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 0 2px var(--primary, #6366f1), 0 3px 10px rgba(0, 0, 0, 0.45);
+    cursor: grab;
+    transition: transform 0.1s ease;
+}
+.lp-pin:active { cursor: grabbing; }
+
+/* leaflet attribution   keep but make unobtrusive */
+.leaflet-control-attribution {
+    font-size: 0.65rem !important;
+    opacity: 0.6;
+}
+
+/* leaflet tiles   ensure no white flash on dark backgrounds */
+.leaflet-tile-pane {
+    filter: brightness(0.88) saturate(0.9);
+}

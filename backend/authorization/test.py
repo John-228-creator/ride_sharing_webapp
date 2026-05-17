@@ -1,0 +1,6 @@
+from authorization.auth import login, Login
+
+print( login( Login(email="vika@example.com", password="123") ) )
+# print( validate(Validate(token="eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InZpa2FAZXhhbXBsZS5jb20iLCJyb2xlIjoicGFzc2VuZ2VyIiwiaWQiOjEsImV4cCI6MTc3NDU1NjM1N30.Jfg2Je9hdfaazWsmCOPJY5JKbaq6tfMxbSKbgP2dM0pzKiq8S3sszHERV2nXLxESCkDbWg_XPPOv_yEZyYOHQw")))
+# print( invalidate(Invalidate(token="eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InZpa2FAZXhhbXBsZS5jb20iLCJyb2xlIjoicGFzc2VuZ2VyIiwiaWQiOjEsImV4cCI6MTc3NDU1NjM1N30.Jfg2Je9hdfaazWsmCOPJY5JKbaq6tfMxbSKbgP2dM0pzKiq8S3sszHERV2nXLxESCkDbWg_XPPOv_yEZyYOHQw")))
+# print( validate(Validate(token="eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InZpa2FAZXhhbXBsZS5jb20iLCJyb2xlIjoicGFzc2VuZ2VyIiwiaWQiOjEsImV4cCI6MTc3NDU1NjM1N30.Jfg2Je9hdfaazWsmCOPJY5JKbaq6tfMxbSKbgP2dM0pzKiq8S3sszHERV2nXLxESCkDbWg_XPPOv_yEZyYOHQw")))

@@ -1,0 +1,128 @@
+/* ===========================================================
+   Navbar
+   =========================================================== */
+.navbar {
+    width: 100%;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #1a1a2e 100%);
+    border-bottom: 1px solid rgba(76,110,245,0.18);
+}
+
+/* -- Mobile first ------------------------------------------- */
+.navbar-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 24px;
+    gap: 12px;
+}
+
+.navbar-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-align: center;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.navbar-links {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: rgba(255,255,255,0.62);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+.nav-link:hover,
+.nav-link.active {
+    color: #fff;
+    background: rgba(76,110,245,0.2);
+}
+
+.navbar-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Regular text buttons (Login, Logout, Înregistrare) */
+.navbar-actions button:not(.navbar-avatar-btn) {
+    padding: 0 18px;
+    height: 36px;
+    border: none;
+    border-radius: 6px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.12s ease;
+    white-space: nowrap;
+}
+.navbar-actions button:not(.navbar-avatar-btn):hover {
+    background: var(--primary-h);
+}
+
+/* -- Profile avatar button -------------------------------- */
+.navbar-avatar-btn {
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border: 2px solid rgba(76,110,245,0.8) !important;
+    border-radius: 50% !important;
+    background: #2a2a4a !important;
+    cursor: pointer;
+    overflow: hidden;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+    flex-shrink: 0;
+}
+.navbar-avatar-btn:hover {
+    border-color: #fff !important;
+    transform: scale(1.08);
+    background: #2a2a4a !important;
+}
+
+.navbar-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.navbar-avatar-initials {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+/* -- Desktop ------------------------------------------------ */
+@media (min-width: 800px) {
+    .navbar-top {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        padding: 16px 32px;
+        gap: 0;
+    }
+
+    .navbar-links   { grid-column: 1; justify-self: start; gap: 4px; }
+    .navbar-title   { grid-column: 2; justify-self: center; font-size: 1.35rem; }
+    .navbar-actions { grid-column: 3; justify-self: end; gap: 10px; }
+}

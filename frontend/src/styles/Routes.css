@@ -1,0 +1,486 @@
+/* ===========================================================
+   Routes, reservations and profile shared styles
+   =========================================================== */
+
+/* -- Page helpers ------------------------------------------- */
+.page-status {
+    color: var(--text-muted);
+    text-align: center;
+    margin: 48px 0;
+    font-size: 1rem;
+}
+
+/* -- Route list --------------------------------------------- */
+.routes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 20px 5%;
+}
+
+/* -- Route card --------------------------------------------- */
+.route-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+.route-card[style*="pointer"]:hover {
+    background: color-mix(in srgb, var(--primary) 7%, var(--surface));
+    border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+    transform: translateY(-1px);
+}
+
+.route-card-route {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Legacy single-line place label (kept for backward compat) */
+.route-place  { color: var(--text); font-size: 1.05rem; font-weight: 600; }
+.route-arrow  { color: var(--primary); flex-shrink: 0; }
+
+/* New city -> city two-line layout */
+.route-places {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.route-place-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.route-city {
+    color: var(--text);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.route-street {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+/* route-card hover when cursor pointer (clickable cards) */
+.route-card:hover {
+    background: color-mix(in srgb, var(--primary) 5%, var(--surface));
+    border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+    transform: translateY(-1px);
+    cursor: pointer;
+}
+
+.route-card-details { display: flex; align-items: flex-start; gap: 20px; flex-wrap: wrap; color: #b0b0c0; font-size: 0.88rem; padding-top: 2px; }
+.route-times         { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+
+/* Shared route detail block: times column on left, seats + extras inline beside it */
+.route-details {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: #b0b0c0;
+    font-size: 0.88rem;
+    padding-top: 2px;
+}
+.route-details > .route-times {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.route-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 2px;
+}
+
+.route-driver   { display: flex; flex-direction: column; gap: 2px; }
+.driver-name    { color: var(--text); font-weight: 500; font-size: 0.92rem; }
+.driver-car     { color: var(--text-muted); font-size: 0.82rem; }
+.driver-loading { color: #666; font-style: italic; font-size: 0.82rem; }
+
+/* Stars */
+.stars       { color: #f5a623; display: inline-flex; align-items: center; gap: 3px; }
+.stars-value { color: var(--text-muted); font-size: 0.82rem; }
+.no-rating   { color: #555; font-size: 0.78rem; font-style: italic; }
+
+/* Inline icon utility - wraps a lucide icon + label text */
+.icon-label  { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Book button */
+.book-btn {
+    background: #14532d;
+    color: #86efac;
+    border: none;
+    border-radius: var(--radius);
+    padding: 0 24px;
+    height: 40px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+}
+.book-btn:hover    { background: #166534; }
+.book-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+
+/* Search button */
+.search-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 0 22px;
+    height: 48px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+}
+.search-btn:hover { background: var(--primary-h); }
+
+/* -- Register tabs ------------------------------------------ */
+.register-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin: 0 auto 4px;
+    width: fit-content;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.register-tab {
+    background: var(--surface);
+    color: var(--text-muted);
+    border: none;
+    padding: 11px 40px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    height: auto;
+}
+.register-tab:hover       { background: var(--surface-2); color: var(--text); transform: none; }
+.register-tab-active      { background: var(--primary) !important; color: #fff !important; }
+
+/* -- Profile page ------------------------------------------- */
+.profile-banner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 28px 5% 20px;
+    padding: 22px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.profile-avatar { flex-shrink: 0; }
+
+.profile-avatar-img {
+    width: 86px; height: 86px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary);
+}
+
+.profile-avatar-placeholder {
+    width: 86px; height: 86px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 1.8rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    letter-spacing: 2px;
+}
+
+.profile-name { color: var(--text); margin: 0 0 4px; font-size: 1.35rem; font-weight: 700; }
+.profile-sub  { color: var(--text-muted); margin: 2px 0; font-size: 0.88rem; }
+
+.profile-info-card {
+    background: var(--surface);
+    margin: 0 5% 20px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 22px;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+}
+.profile-row:last-child          { border-bottom: none; }
+.profile-row span:first-child    { color: var(--text-muted); }
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 22px;
+}
+
+.profile-actions button {
+    height: 38px;
+    padding: 0 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+.profile-actions button:hover { opacity: 0.88; transform: none; }
+
+/* Upgrade section */
+.upgrade-section {
+    margin: 0 5% 24px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+.upgrade-section h3 { margin: 0 0 14px; font-size: 1rem; }
+
+/* -- Rating form -------------------------------------------- */
+.reservation-rating-section {
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.existing-rating {
+    color: #b0b0c0;
+    font-size: 0.88rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.rating-desc  { color: var(--text-muted); font-style: italic; }
+
+.rating-form  { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+
+.star-selector { display: flex; gap: 6px; cursor: pointer; }
+.star          { display: inline-flex; transition: opacity 0.1s ease; user-select: none; }
+.star-on       { opacity: 1; }
+.star-off      { opacity: 0.45; }
+.star:hover    { opacity: 1; }
+
+.rating-textarea {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    resize: vertical;
+    min-height: 60px;
+    font-family: var(--font);
+}
+.rating-textarea:focus { border-color: var(--primary); outline: none; }
+
+/* -- Route form --------------------------------------------- */
+.route-form  { margin: 0 5% 20px; }
+.form-label  { color: var(--text-muted); font-size: 0.78rem; display: block; margin-bottom: 3px; }
+
+/* -- Form row helpers --------------------------------------- */
+.form-btn-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+/* Duration badge in route/reservation cards */
+.route-duration {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 400;
+    margin-left: 4px;
+}
+
+/* Equal-width button groups - opaque siblings share the same width.
+   Wrap any row of side-by-side solid buttons in this class. */
+.btn-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+.btn-group > button {
+    flex: 1;
+    min-width: 0;
+}
+
+/* -- DriverAvatar mini-card ------------------------------- */
+.driver-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    border-radius: var(--radius);
+    padding: 4px 6px;
+    margin: -4px -6px;
+    transition: background-color 0.15s ease;
+}
+.driver-mini:hover { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+
+.driver-mini-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid var(--primary);
+}
+.driver-mini-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.driver-mini-initials {
+    width: 100%;
+    height: 100%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 1px;
+}
+
+.driver-mini-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.driver-name-link { color: var(--text); font-size: 0.9rem; font-weight: 600; }
+.driver-mini:hover .driver-name-link { color: var(--primary); }
+
+/* -- RatingCard ------------------------------------------- */
+.rating-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px 18px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+.rating-card[onClick], .rating-card[style*="pointer"] {
+    cursor: pointer;
+}
+.rating-card:hover {
+    background: color-mix(in srgb, var(--primary) 7%, var(--surface));
+    border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+    transform: translateY(-1px);
+}
+
+.rating-card-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid var(--border);
+}
+.rating-card-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.rating-card-initials {
+    width: 100%;
+    height: 100%;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rating-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+}
+
+.rating-card-name { font-weight: 600; font-size: 0.92rem; color: var(--text); }
+.rating-card-desc { margin: 2px 0 0; font-size: 0.86rem; color: var(--text-muted); font-style: italic; }
+/* ---------------------------------------------------------------- */
+/* RoutePathPicker                                                   */
+/* ---------------------------------------------------------------- */
+
+.route-path-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rpp-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.rpp-option {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    font-size: 0.85rem;
+}
+.rpp-option:hover {
+    border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+    color: var(--text);
+}
+.rpp-option--active {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+    color: var(--text);
+}
+.rpp-label { font-weight: 600; }
+.rpp-meta  { font-size: 0.78rem; color: var(--text-muted); }
