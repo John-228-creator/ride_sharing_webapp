@@ -1,6 +1,6 @@
-/* ------------------------------------------------------------------ */
-/* LocationPicker   map + geocode input component                      */
-/* ------------------------------------------------------------------ */
+/* --------------------------------------------- */
+/* LocationPicker: map + geocode input component */
+/* --------------------------------------------- */
 
 .location-picker {
     display: flex;
@@ -29,7 +29,9 @@
     transition: color 0.15s ease;
     z-index: 1;
 }
-.lp-search-icon--btn:hover { color: var(--primary); }
+.lp-search-icon--btn:hover {
+    color: var(--primary);
+}
 
 .lp-input-wrap .lp-input {
     width: 100%;
@@ -61,7 +63,9 @@
     border-radius: 4px;
     transition: color 0.1s ease;
 }
-.lp-clear:hover { color: var(--text); }
+.lp-clear:hover {
+    color: var(--text);
+}
 
 /* spinning indicator */
 .lp-spinner {
@@ -74,9 +78,13 @@
     border-radius: 50%;
     animation: lp-spin 0.6s linear infinite;
 }
-@keyframes lp-spin { to { transform: rotate(360deg); } }
+@keyframes lp-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
 
-/* ---- autocomplete dropdown ---- */
+/* autocomplete dropdown */
 .lp-suggestions {
     list-style: none;
     margin: 0;
@@ -115,7 +123,7 @@
 }
 
 
-/* map toggle button   rightmost icon in the input row */
+/* map toggle button rightmost icon in the input row */
 .lp-map-toggle {
     position: absolute;
     right: 8px;
@@ -129,9 +137,17 @@
     border-radius: 4px;
     transition: color 0.15s ease, background 0.15s ease;
 }
-.lp-map-toggle:hover       { color: var(--text); background: rgba(255,255,255,0.06); }
-.lp-map-toggle--active     { color: var(--primary); }
-.lp-map-toggle--active:hover { color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); }
+.lp-map-toggle:hover {
+    color: var(--text);
+    background: rgba(255,255,255,0.06);
+}
+.lp-map-toggle--active {
+    color: var(--primary);
+}
+.lp-map-toggle--active:hover {
+    color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
 
 /* section divider between DB suggestions and Nominatim results */
 .lp-divider {
@@ -177,15 +193,17 @@
     cursor: grab;
     transition: transform 0.1s ease;
 }
-.lp-pin:active { cursor: grabbing; }
+.lp-pin:active {
+    cursor: grabbing;
+}
 
-/* leaflet attribution   keep but make unobtrusive */
+/* leaflet attribution keep but make unobtrusive */
 .leaflet-control-attribution {
     font-size: 0.65rem !important;
     opacity: 0.6;
 }
 
-/* leaflet tiles   ensure no white flash on dark backgrounds */
+/* leaflet tiles ensure no white flash on dark backgrounds */
 .leaflet-tile-pane {
     filter: brightness(0.88) saturate(0.9);
 }

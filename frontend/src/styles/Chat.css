@@ -1,4 +1,4 @@
-/* ── Conversations list ─────────────────────────────── */
+/* Conversations list  */
 .chat-list {
     display: flex;
     flex-direction: column;
@@ -93,7 +93,7 @@
     padding: 0 6px;
 }
 
-/* ── Chat window ────────────────────────────────────── */
+/* Chat window */
 .chat-page {
     display: flex;
     flex-direction: column;
@@ -216,7 +216,7 @@
     cursor: not-allowed;
 }
 
-/* ── Navbar unread badge ──────────────────────────── */
+/* Navbar unread badge */
 .nav-badge {
     position: relative;
     display: inline-flex;
@@ -239,7 +239,7 @@
     padding: 0 3px;
 }
 
-/* ── Error banner ────────────────────────────────────── */
+/* Error banner  */
 .chat-error-banner {
     display: flex;
     align-items: center;
@@ -254,7 +254,7 @@
     margin-bottom: 4px;
 }
 
-/* ── Seen tick ───────────────────────────────────────── */
+/* Seen tick */
 .chat-bubble-meta {
     display: flex;
     align-items: center;
@@ -269,6 +269,6 @@
 .chat-seen-tick {
     display: inline-flex;
     align-items: center;
-    color: #a5f3fc;   /* light cyan — visible on the primary-coloured bubble */
+    color: #a5f3fc;
     opacity: 0.9;
 }

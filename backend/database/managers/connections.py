@@ -6,7 +6,6 @@ NotifyManager: tracks lightweight notification sockets (one per logged-in user).
 """
 import json
 from typing import Dict, List
-
 from fastapi import WebSocket
 
 

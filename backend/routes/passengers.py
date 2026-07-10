@@ -8,6 +8,7 @@ from database.structure import Driver
 from dependencies import passenger_form_create, passenger_form_update
 from utils import ok, fail
 
+
 router = APIRouter(prefix="/passengers")
 
 

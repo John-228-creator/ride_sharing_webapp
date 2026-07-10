@@ -17,9 +17,9 @@ const DriverRouteCard = ({ route, reservationCount, onEdit, onDelete, onCancelAl
                 <span
                     className="icon-label"
                     style={{
-                        color:      hasReservations ? "var(--primary)" : "var(--text-muted)",
+                        color: hasReservations ? "var(--primary)" : "var(--text-muted)",
                         fontWeight: hasReservations ? 600 : 400,
-                        fontSize:   "0.88rem",
+                        fontSize: "0.88rem",
                     }}
                 >
                     <Users size={13} /> {reservationCount ?? "..."} {reservationCount === 1 ? "rezervare" : "rezervari"}

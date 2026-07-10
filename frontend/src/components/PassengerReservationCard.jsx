@@ -3,6 +3,7 @@ import { Car, Mail, Phone, ChevronRight } from "lucide-react";
 import { getAvatarSrc } from "../utils/avatar.js";
 import usePassengerWithDriver from "../hooks/usePassengerWithDriver.js";
 
+
 const DriverBadge = () => (
     <span className="icon-label" style={{
         marginLeft: "8px", fontSize: "0.72rem", fontWeight: 600,
@@ -51,9 +52,18 @@ const PassengerReservationCard = ({ passengerId }) => {
             {/* Avatar */}
             <div style={{ flexShrink: 0 }}>
                 {src ? (
-                    <img src={src} alt="avatar" style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover", border: "2px solid var(--primary)" }} />
+                    <img
+                        src={src}
+                        alt="avatar"
+                        style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover", border: "2px solid var(--primary)" }}
+                    />
                 ) : (
-                    <div style={{ width: 56, height: 56, borderRadius: "50%", background: "var(--primary)", color: "#fff", fontSize: "1.25rem", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", letterSpacing: "1px" }}>
+                    <div style= {{
+                        width: 56, height: 56, borderRadius: "50%", background: "var(--primary)",
+                        color: "#fff", fontSize: "1.25rem", fontWeight: 700, display: "flex",
+                        alignItems: "center", justifyContent: "center", letterSpacing: "1px"
+                    }}
+                    >
                         {passenger.first_name?.[0]}{passenger.last_name?.[0]}
                     </div>
                 )}
@@ -74,7 +84,11 @@ const PassengerReservationCard = ({ passengerId }) => {
             </div>
 
             {/* Age badge */}
-            <div style={{ flexShrink: 0, background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: "var(--radius)", padding: "6px 14px", textAlign: "center" }}>
+            <div style={{
+                flexShrink: 0, background: "var(--surface-2)", border: "1px solid var(--border)",
+                borderRadius: "var(--radius)", padding: "6px 14px", textAlign: "center"
+            }}
+            >
                 <div style={{ color: "var(--text)", fontWeight: 700, fontSize: "1.1rem" }}>{passenger.age}</div>
                 <div style={{ color: "var(--text-muted)", fontSize: "0.72rem", marginTop: "1px" }}>ani</div>
             </div>

@@ -29,8 +29,8 @@ async def get_own_routes(id: int, include_past: bool = False, driver: Driver = D
     if driver.id != id:
         raise HTTPException(status_code=403, detail="You can only view your own routes")
     params = RoutesQuery(driver_id=id, include_past=include_past)
-    data   = getRoutes(params)
-    msg    = "Route(s) retrieved successfully" if data and len(data) > 0 else "No route found"
+    data = getRoutes(params)
+    msg = "Route(s) retrieved successfully" if data and len(data) > 0 else "No route found"
     return ok(data, msg)
 
 

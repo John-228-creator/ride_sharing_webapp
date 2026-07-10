@@ -12,6 +12,8 @@
  *  - First remaining item after the city = street (POI / street name)
  *  - If we can't determine a city, fall back gracefully
  */
+
+
 export function parsePlace(label) {
     if (!label) return { city: "", street: "" };
 
@@ -28,12 +30,16 @@ export function parsePlace(label) {
     ]);
 
     // Words that indicate an administrative division (not a city name)
-    const adminPrefixes = /^(Municipiul|Județul|Zona Metropolitana|Zona Metropolitana|Raionul|Oblast|Okrug)\b/i;
+    const adminPrefixes = /^(Municipiul|Județul|Zona Metropolitana|Raionul|Oblast|Okrug)\b/i;
 
     const filtered = parts.filter(p => !isPostcode(p) && !countries.has(p));
 
-    if (filtered.length === 0) return { city: label, street: "" };
-    if (filtered.length === 1) return { city: filtered[0], street: "" };
+    if (filtered.length === 0) {
+        return {city: label, street: ""};
+    }
+    if (filtered.length === 1) {
+        return {city: filtered[0], street: ""};
+    }
 
     // Remove trailing admin divisions (keep removing until we find a real city)
     let tail = [...filtered];
@@ -42,7 +48,7 @@ export function parsePlace(label) {
     }
 
     // Last remaining item = city, everything before = street
-    const city   = tail[tail.length - 1];
+    const city = tail[tail.length - 1];
     const street = tail.slice(0, tail.length - 1).join(", ");
 
     return { city, street };

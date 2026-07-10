@@ -2,12 +2,13 @@ import { useNavigate } from "react-router-dom";
 import Stars from "./Stars.jsx";
 import { getAvatarSrc, getInitials } from "../utils/avatar.js";
 
+
 const DriverAvatar = ({ driver, avgRating, driverId }) => {
     const navigate = useNavigate();
 
     if (!driver) return <span className="driver-loading">Se incarca...</span>;
 
-    const src      = getAvatarSrc(driver.profile_picture);
+    const src  = getAvatarSrc(driver.profile_picture);
     const initials = getInitials(driver.first_name, driver.last_name);
 
     return (

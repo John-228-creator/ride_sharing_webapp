@@ -1,6 +1,6 @@
 import base64
 from datetime import datetime
-from typing import List
+from typing import List, Optional
 
 from fastapi import HTTPException
 
@@ -23,7 +23,7 @@ def _msg_out(m: Message) -> MessageOut:
     )
 
 
-def _encode_pic(raw) -> str | None:
+def _encode_pic(raw) -> Optional[str]:
     if raw is None:
         return None
     if isinstance(raw, (bytes, memoryview)):

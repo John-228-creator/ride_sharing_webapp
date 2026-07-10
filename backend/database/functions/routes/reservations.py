@@ -79,8 +79,7 @@ def createReservations(payload: ReservationsCreate) -> ReservationsOut:
             existing_route = existing.route_id
             if existing_route.destination_time <= datetime.now():
                 continue
-            if (route.departure_time < existing_route.destination_time and
-                    route.destination_time > existing_route.departure_time):
+            if route.departure_time < existing_route.destination_time and route.destination_time > existing_route.departure_time:
                 raise HTTPException(
                     status_code=409,
                     detail=(

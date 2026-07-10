@@ -1,22 +1,22 @@
-export const decodeToken = (token) => {
+const parseAuthMeta = () => {
+    const entry = document.cookie.split('; ').find(c => c.startsWith('auth_meta='));
+    if (!entry) return null;
     try {
-        return JSON.parse(atob(token.split('.')[1]));
+        return JSON.parse(decodeURIComponent(entry.split('=')[1]));
     } catch {
         return null;
     }
 };
 
-export const getStoredAuth = () => ({
-    token:       localStorage.getItem('token'),
-    role:        localStorage.getItem('role'),
-    passengerId: localStorage.getItem('passenger_id') ? parseInt(localStorage.getItem('passenger_id')) : null,
-    driverId:    localStorage.getItem('driver_id')    ? parseInt(localStorage.getItem('driver_id'))    : null,
-});
+export const getStoredAuth = () => {
+    const m = parseAuthMeta();
+    return {
+        role: m?.role ?? null,
+        passengerId: m?.passenger_id ?? null,
+        driverId: m?.role === 'driver' ? m?.id : null,
+    };
+};
 
-export const isLoggedIn        = () => !!localStorage.getItem('token');
-export const isPassenger       = () => localStorage.getItem('role') === 'passenger';
-export const isDriver          = () => localStorage.getItem('role') === 'driver';
-
-// True for any authenticated user - drivers ARE passengers and have full
-// access to passenger-facing features (routes, reservations, ratings).
-export const isLoggedAsUser    = () => isPassenger() || isDriver();
+export const isPassenger = () => parseAuthMeta()?.role === 'passenger';
+export const isDriver = () => parseAuthMeta()?.role === 'driver';
+export const isLoggedAsUser = () => isPassenger() || isDriver();

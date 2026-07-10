@@ -3,6 +3,7 @@ import { Star, Car, ChevronRight } from "lucide-react";
 import { getAvatarSrc, getInitials } from "../utils/avatar.js";
 import usePassengerWithDriver from "../hooks/usePassengerWithDriver.js";
 
+
 const DriverBadge = () => (
     <span style={{
         marginLeft: "8px", fontSize: "0.72rem", fontWeight: 600,
@@ -24,7 +25,7 @@ const RatingCard = ({ rating }) => {
         else                   navigate(`/passenger/${rating.passenger_id}`);
     };
 
-    const src      = getAvatarSrc(passenger?.profile_picture);
+    const src = getAvatarSrc(passenger?.profile_picture);
     const initials = passenger ? getInitials(passenger.first_name, passenger.last_name) : "?";
     const fullName = passenger ? `${passenger.first_name} ${passenger.last_name}` : "Pasager anonim";
 
@@ -48,8 +49,10 @@ const RatingCard = ({ rating }) => {
                     {driverId !== null && <DriverBadge />}
                 </span>
                 <span className="stars" style={{ fontSize: "0.92rem" }}>
-                    {Array.from({ length: rating.rating },     (_, i) => <Star key={`f${i}`} size={13} fill="#f5a623" stroke="#f5a623" />)}
-                    {Array.from({ length: 5 - rating.rating }, (_, i) => <Star key={`e${i}`} size={13} fill="none"    stroke="#888"    />)}
+                    {Array.from({ length: rating.rating }, (_, i) =>
+                        <Star key={`f${i}`} size={13} fill="#f5a623" stroke="#f5a623" />)}
+                    {Array.from({ length: 5 - rating.rating }, (_, i) =>
+                        <Star key={`e${i}`} size={13} fill="none"    stroke="#888"    />)}
                     <span className="stars-value">{rating.rating}.0</span>
                 </span>
                 {rating.description && <p className="rating-card-desc">{rating.description}</p>}

@@ -18,9 +18,10 @@ export const FitBounds = ({ positions }) => {
 /**
  * Creates a small circular Leaflet divIcon in the given colour.
  */
+
 export const pinIcon = (color = "#6366f1") => L.divIcon({
-    className:  "lp-pin-container",
-    html:       `<div class="lp-pin" style="background:${color};box-shadow:0 0 0 2px ${color},0 3px 10px rgba(0,0,0,.45)"></div>`,
-    iconSize:   [20, 20],
+    className: "lp-pin-container",
+    html: `<div class="lp-pin" style="background:${color};box-shadow:0 0 0 2px ${color},0 3px 10px rgba(0,0,0,.45)"></div>`,
+    iconSize: [20, 20],
     iconAnchor: [10, 10],
 });

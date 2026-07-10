@@ -1,14 +1,16 @@
 from typing import List
-
 from fastapi import APIRouter, Depends, HTTPException
 
 from authorization.auth import require_user, require_passenger
 from authorization.pydantic_models import JwtTokenPayload
 from authorization.ROLES import ROLES
+
 from database.functions.routes.reservations import getReservations, createReservations, deleteReservations
 from database.pydantic_models import Response, ReservationsOut, ReservationsCreate, ReservationsQuery, ReservationsDelete
 from database.structure import Passenger, Routes
+
 from utils import ok, fail
+
 
 router = APIRouter(prefix="/reservations")
 
@@ -23,7 +25,7 @@ async def get_reservations(
     _: Passenger = Depends(require_passenger),
 ):
     data = getReservations(params)
-    msg  = "Reservation(s) retrieved successfully" if data and len(data) > 0 else "No reservations found"
+    msg = "Reservation(s) retrieved successfully" if data and len(data) > 0 else "No reservations found"
     return ok(data, msg)
 
 
@@ -38,8 +40,8 @@ async def create_reservation(
 ):
     if passenger.id != payload.passenger_id:
         raise HTTPException(status_code=403, detail="You can only create reservations for yourself")
-    reservation = createReservations(payload)
-    return ok(reservation, "Reservation created successfully") if reservation else fail("Reservation not created")
+    rsv = createReservations(payload)
+    return ok(rsv, "Reservation created successfully") if rsv else fail("Reservation not created")
 
 
 # ---------------------------------------------------------------

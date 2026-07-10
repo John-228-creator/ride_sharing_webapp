@@ -1,8 +1,8 @@
-/* ===========================================================
-   Routes, reservations and profile shared styles
-   =========================================================== */
+/* ======================================= */
+/* Routes, reservations and profile shared */
+/* ======================================= */
 
-/* -- Page helpers ------------------------------------------- */
+/* Page helpers */
 .page-status {
     color: var(--text-muted);
     text-align: center;
@@ -10,7 +10,7 @@
     font-size: 1rem;
 }
 
-/* -- Route list --------------------------------------------- */
+/* Route list */
 .routes-list {
     display: flex;
     flex-direction: column;
@@ -18,7 +18,7 @@
     margin: 20px 5%;
 }
 
-/* -- Route card --------------------------------------------- */
+/* Route card */
 .route-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -43,8 +43,15 @@
 }
 
 /* Legacy single-line place label (kept for backward compat) */
-.route-place  { color: var(--text); font-size: 1.05rem; font-weight: 600; }
-.route-arrow  { color: var(--primary); flex-shrink: 0; }
+.route-place {
+    color: var(--text);
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+.route-arrow {
+    color: var(--primary);
+    flex-shrink: 0;
+}
 
 /* New city -> city two-line layout */
 .route-places {
@@ -91,8 +98,21 @@
     cursor: pointer;
 }
 
-.route-card-details { display: flex; align-items: flex-start; gap: 20px; flex-wrap: wrap; color: #b0b0c0; font-size: 0.88rem; padding-top: 2px; }
-.route-times         { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.route-card-details {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: #b0b0c0;
+    font-size: 0.88rem;
+    padding-top: 2px;
+}
+.route-times {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
 
 /* Shared route detail block: times column on left, seats + extras inline beside it */
 .route-details {
@@ -120,18 +140,49 @@
     margin-top: 2px;
 }
 
-.route-driver   { display: flex; flex-direction: column; gap: 2px; }
-.driver-name    { color: var(--text); font-weight: 500; font-size: 0.92rem; }
-.driver-car     { color: var(--text-muted); font-size: 0.82rem; }
-.driver-loading { color: #666; font-style: italic; font-size: 0.82rem; }
+.route-driver {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.driver-name {
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.92rem;
+}
+.driver-car {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+.driver-loading {
+    color: #666;
+    font-style: italic;
+    font-size: 0.82rem;
+}
 
 /* Stars */
-.stars       { color: #f5a623; display: inline-flex; align-items: center; gap: 3px; }
-.stars-value { color: var(--text-muted); font-size: 0.82rem; }
-.no-rating   { color: #555; font-size: 0.78rem; font-style: italic; }
+.stars {
+    color: #f5a623;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+.stars-value {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+.no-rating {
+    color: #555;
+    font-size: 0.78rem;
+    font-style: italic;
+}
 
 /* Inline icon utility - wraps a lucide icon + label text */
-.icon-label  { display: inline-flex; align-items: center; gap: 4px; }
+.icon-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
 
 /* Book button */
 .book-btn {
@@ -146,8 +197,14 @@
     cursor: pointer;
     transition: background-color 0.15s ease, transform 0.12s ease;
 }
-.book-btn:hover    { background: #166534; }
-.book-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+.book-btn:hover {
+    background: #166534;
+}
+.book-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+    transform: none;
+}
 
 /* Search button */
 .search-btn {
@@ -163,9 +220,11 @@
     white-space: nowrap;
     transition: background-color 0.15s ease, transform 0.12s ease;
 }
-.search-btn:hover { background: var(--primary-h); }
+.search-btn:hover {
+    background: var(--primary-h);
+}
 
-/* -- Register tabs ------------------------------------------ */
+/* Register tabs */
 .register-tabs {
     display: flex;
     justify-content: center;
@@ -188,10 +247,17 @@
     transition: background-color 0.15s ease, color 0.15s ease;
     height: auto;
 }
-.register-tab:hover       { background: var(--surface-2); color: var(--text); transform: none; }
-.register-tab-active      { background: var(--primary) !important; color: #fff !important; }
+.register-tab:hover {
+    background: var(--surface-2);
+    color: var(--text);
+    transform: none;
+}
+.register-tab-active {
+    background: var(--primary) !important;
+    color: #fff !important;
+}
 
-/* -- Profile page ------------------------------------------- */
+/* Profile page */
 .profile-banner {
     display: flex;
     align-items: center;
@@ -203,7 +269,9 @@
     border-radius: var(--radius-lg);
 }
 
-.profile-avatar { flex-shrink: 0; }
+.profile-avatar {
+    flex-shrink: 0;
+}
 
 .profile-avatar-img {
     width: 86px; height: 86px;
@@ -222,8 +290,17 @@
     letter-spacing: 2px;
 }
 
-.profile-name { color: var(--text); margin: 0 0 4px; font-size: 1.35rem; font-weight: 700; }
-.profile-sub  { color: var(--text-muted); margin: 2px 0; font-size: 0.88rem; }
+.profile-name {
+    color: var(--text);
+    margin: 0 0 4px;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+.profile-sub {
+    color: var(--text-muted);
+    margin: 2px 0;
+    font-size: 0.88rem;
+}
 
 .profile-info-card {
     background: var(--surface);
@@ -241,8 +318,12 @@
     border-bottom: 1px solid var(--border);
     font-size: 0.92rem;
 }
-.profile-row:last-child          { border-bottom: none; }
-.profile-row span:first-child    { color: var(--text-muted); }
+.profile-row:last-child {
+    border-bottom: none;
+}
+.profile-row span:first-child {
+    color: var(--text-muted);
+}
 
 .profile-actions {
     display: flex;
@@ -257,7 +338,10 @@
     font-size: 0.875rem;
     font-weight: 500;
 }
-.profile-actions button:hover { opacity: 0.88; transform: none; }
+.profile-actions button:hover {
+    opacity: 0.88;
+    transform: none;
+}
 
 /* Upgrade section */
 .upgrade-section {
@@ -267,9 +351,12 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
 }
-.upgrade-section h3 { margin: 0 0 14px; font-size: 1rem; }
+.upgrade-section h3 {
+    margin: 0 0 14px;
+    font-size: 1rem;
+}
 
-/* -- Rating form -------------------------------------------- */
+/* Rating form */
 .reservation-rating-section {
     padding-top: 10px;
     border-top: 1px solid var(--border);
@@ -283,15 +370,37 @@
     gap: 4px;
 }
 
-.rating-desc  { color: var(--text-muted); font-style: italic; }
+.rating-desc {
+    color: var(--text-muted);
+    font-style: italic;
+}
 
-.rating-form  { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.rating-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
 
-.star-selector { display: flex; gap: 6px; cursor: pointer; }
-.star          { display: inline-flex; transition: opacity 0.1s ease; user-select: none; }
-.star-on       { opacity: 1; }
-.star-off      { opacity: 0.45; }
-.star:hover    { opacity: 1; }
+.star-selector {
+    display: flex;
+    gap: 6px;
+    cursor: pointer;
+}
+.star {
+    display: inline-flex;
+    transition: opacity 0.1s ease;
+    user-select: none;
+}
+.star-on {
+    opacity: 1;
+}
+.star-off {
+    opacity: 0.45;
+}
+.star:hover {
+    opacity: 1;
+}
 
 .rating-textarea {
     background: var(--surface-2);
@@ -304,13 +413,23 @@
     min-height: 60px;
     font-family: var(--font);
 }
-.rating-textarea:focus { border-color: var(--primary); outline: none; }
+.rating-textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+}
 
-/* -- Route form --------------------------------------------- */
-.route-form  { margin: 0 5% 20px; }
-.form-label  { color: var(--text-muted); font-size: 0.78rem; display: block; margin-bottom: 3px; }
+/* Route form */
+.route-form {
+    margin: 0 5% 20px;
+}
+.form-label {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    display: block;
+    margin-bottom: 3px;
+}
 
-/* -- Form row helpers --------------------------------------- */
+/* Form row helpers */
 .form-btn-row {
     display: flex;
     justify-content: center;
@@ -339,7 +458,7 @@
     min-width: 0;
 }
 
-/* -- DriverAvatar mini-card ------------------------------- */
+/* DriverAvatar mini-card */
 .driver-mini {
     display: flex;
     align-items: center;
@@ -350,7 +469,9 @@
     margin: -4px -6px;
     transition: background-color 0.15s ease;
 }
-.driver-mini:hover { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.driver-mini:hover {
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
 
 .driver-mini-avatar {
     width: 40px;
@@ -385,10 +506,16 @@
     gap: 2px;
 }
 
-.driver-name-link { color: var(--text); font-size: 0.9rem; font-weight: 600; }
-.driver-mini:hover .driver-name-link { color: var(--primary); }
+.driver-name-link {
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.driver-mini:hover .driver-name-link {
+    color: var(--primary);
+}
 
-/* -- RatingCard ------------------------------------------- */
+/* RatingCard */
 .rating-card {
     display: flex;
     align-items: center;
@@ -441,11 +568,19 @@
     flex: 1;
 }
 
-.rating-card-name { font-weight: 600; font-size: 0.92rem; color: var(--text); }
-.rating-card-desc { margin: 2px 0 0; font-size: 0.86rem; color: var(--text-muted); font-style: italic; }
-/* ---------------------------------------------------------------- */
-/* RoutePathPicker                                                   */
-/* ---------------------------------------------------------------- */
+.rating-card-name {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text);
+}
+.rating-card-desc {
+    margin: 2px 0 0;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* RoutePathPicker */
 
 .route-path-picker {
     display: flex;
@@ -482,5 +617,22 @@
     background: color-mix(in srgb, var(--primary) 10%, var(--surface));
     color: var(--text);
 }
-.rpp-label { font-weight: 600; }
-.rpp-meta  { font-size: 0.78rem; color: var(--text-muted); }
+.rpp-label {
+    font-weight: 600;
+}
+.rpp-meta {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.add-passenger-form {
+    width: min(560px, 90%);
+    margin: 40px auto 24px;
+    padding: 24px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

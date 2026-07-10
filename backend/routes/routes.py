@@ -1,14 +1,16 @@
 from typing import List
-
 from fastapi import APIRouter, Depends, HTTPException
 
 from authorization.auth import require_passenger, require_driver
+
 from database.structure import Passenger, Driver
 from database.functions.routes.routes import (
     getRoutes, getRoutesById, getPlaceSuggestions, createRoutes, updateRoutes, deleteRoutes
 )
 from database.pydantic_models import Response, RoutesOut, RoutesCreate, RoutesUpdate, RoutesQuery
+
 from utils import ok, fail
+
 
 router = APIRouter(prefix="/routes")
 

@@ -1,25 +1,25 @@
 import { useRef, useState, useCallback, useEffect } from "react";
 import { Check, X, RotateCcw } from "lucide-react";
 
-const MIN_SIZE   = 64;
-const TARGET     = 256;
-const MAX_DISP   = 400;
+const MIN_SIZE = 64;
+const TARGET = 256;
+const MAX_DISP = 400;
 const MIN_BOX_PX = 40;
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 const AvatarPicker = ({ onChange }) => {
-    const inputRef   = useRef(null);
-    const dragRef    = useRef(null);
+    const inputRef = useRef(null);
+    const dragRef = useRef(null);
 
-    const [phase,     setPhase]     = useState("idle");
-    const [error,     setError]     = useState(null);
-    const [imgSrc,    setImgSrc]    = useState(null);
-    const [natSize,   setNatSize]   = useState({ w: 0, h: 0 });
-    const [dispSize,  setDispSize]  = useState({ w: 0, h: 0 });
+    const [phase, setPhase] = useState("idle");
+    const [error, setError] = useState(null);
+    const [imgSrc, setImgSrc] = useState(null);
+    const [natSize, setNatSize] = useState({ w: 0, h: 0 });
+    const [dispSize, setDispSize] = useState({ w: 0, h: 0 });
     const [dispScale, setDispScale] = useState(1);
-    const [box,       setBox]       = useState({ x: 0, y: 0, size: 0 });
-    const [cropSrc,   setCropSrc]   = useState(null);
+    const [box, setBox] = useState({ x: 0, y: 0, size: 0 });
+    const [cropSrc, setCropSrc] = useState(null);
 
     const handleFileChange = (e) => {
         const file = e.target.files[0];
@@ -28,7 +28,7 @@ const AvatarPicker = ({ onChange }) => {
         setError(null);
 
         const blobUrl = URL.createObjectURL(file);
-        const img     = new Image();
+        const img = new Image();
 
         img.onload = () => {
             const nw = img.naturalWidth;
@@ -44,10 +44,10 @@ const AvatarPicker = ({ onChange }) => {
             }
 
             const scale = Math.min(MAX_DISP / nw, MAX_DISP / nh, 1);
-            const dw    = Math.round(nw * scale);
-            const dh    = Math.round(nh * scale);
+            const dw = Math.round(nw * scale);
+            const dh = Math.round(nh * scale);
 
-            const natBoxSz  = Math.min(TARGET, nw, nh);
+            const natBoxSz = Math.min(TARGET, nw, nh);
             const dispBoxSz = Math.round(natBoxSz * scale);
 
             const reader = new FileReader();
@@ -57,8 +57,8 @@ const AvatarPicker = ({ onChange }) => {
                 setDispSize({ w: dw, h: dh });
                 setDispScale(scale);
                 setBox({
-                    x:    Math.round((dw - dispBoxSz) / 2),
-                    y:    Math.round((dh - dispBoxSz) / 2),
+                    x: Math.round((dw - dispBoxSz) / 2),
+                    y: Math.round((dh - dispBoxSz) / 2),
                     size: dispBoxSz,
                 });
                 setPhase("cropping");
@@ -87,41 +87,41 @@ const AvatarPicker = ({ onChange }) => {
             if (!dragRef.current) return;
             const { type, startX, startY, startBox: sb } = dragRef.current;
             const { x: cx, y: cy } = getPos(e);
-            const dx  = cx - startX;
-            const dy  = cy - startY;
-            const dw  = dispSize.w;
-            const dh  = dispSize.h;
+            const dx = cx - startX;
+            const dy = cy - startY;
+            const dw = dispSize.w;
+            const dh = dispSize.h;
 
             setBox(() => {
                 switch (type) {
                     case "move": {
                         return {
-                            x:    clamp(sb.x + dx, 0, dw - sb.size),
-                            y:    clamp(sb.y + dy, 0, dh - sb.size),
+                            x: clamp(sb.x + dx, 0, dw - sb.size),
+                            y: clamp(sb.y + dy, 0, dh - sb.size),
                             size: sb.size,
                         };
                     }
                     case "resize-br": {
-                        const d     = (dx + dy) / 2;
+                        const d = (dx + dy) / 2;
                         const newSz = clamp(sb.size + d, MIN_BOX_PX, Math.min(dw - sb.x, dh - sb.y));
                         return { x: sb.x, y: sb.y, size: newSz };
                     }
                     case "resize-bl": {
-                        const d     = (-dx + dy) / 2;
+                        const d = (-dx + dy) / 2;
                         const newSz = clamp(sb.size + d, MIN_BOX_PX, Math.min(sb.x + sb.size, dh - sb.y));
                         return { x: sb.x + sb.size - newSz, y: sb.y, size: newSz };
                     }
                     case "resize-tr": {
-                        const d     = (dx - dy) / 2;
+                        const d = (dx - dy) / 2;
                         const newSz = clamp(sb.size + d, MIN_BOX_PX, Math.min(dw - sb.x, sb.y + sb.size));
                         return { x: sb.x, y: sb.y + sb.size - newSz, size: newSz };
                     }
                     case "resize-tl": {
-                        const d     = (-dx - dy) / 2;
+                        const d = (-dx - dy) / 2;
                         const newSz = clamp(sb.size + d, MIN_BOX_PX, Math.min(sb.x + sb.size, sb.y + sb.size));
                         return {
-                            x:    sb.x + sb.size - newSz,
-                            y:    sb.y + sb.size - newSz,
+                            x: sb.x + sb.size - newSz,
+                            y: sb.y + sb.size - newSz,
                             size: newSz,
                         };
                     }
@@ -133,27 +133,28 @@ const AvatarPicker = ({ onChange }) => {
         const onEnd = () => { dragRef.current = null; };
 
         window.addEventListener("mousemove", onMove);
-        window.addEventListener("mouseup",   onEnd);
+        window.addEventListener("mouseup", onEnd);
         window.addEventListener("touchmove", onMove, { passive: false });
-        window.addEventListener("touchend",  onEnd);
+        window.addEventListener("touchend", onEnd);
+
         return () => {
             window.removeEventListener("mousemove", onMove);
-            window.removeEventListener("mouseup",   onEnd);
+            window.removeEventListener("mouseup", onEnd);
             window.removeEventListener("touchmove", onMove);
-            window.removeEventListener("touchend",  onEnd);
+            window.removeEventListener("touchend", onEnd);
         };
     }, [phase, dispSize]);
 
     const handleConfirm = () => {
         const img  = new Image();
         img.onload = () => {
-            const natX  = box.x    / dispScale;
-            const natY  = box.y    / dispScale;
+            const natX = box.x / dispScale;
+            const natY = box.y / dispScale;
             const natSz = box.size / dispScale;
 
-            const canvas      = document.createElement("canvas");
-            canvas.width      = TARGET;
-            canvas.height     = TARGET;
+            const canvas = document.createElement("canvas");
+            canvas.width = TARGET;
+            canvas.height = TARGET;
             canvas.getContext("2d")
                   .drawImage(img, natX, natY, natSz, natSz, 0, 0, TARGET, TARGET);
 
@@ -177,7 +178,7 @@ const AvatarPicker = ({ onChange }) => {
 
     const DarkOverlay = () => {
         const { x, y, size } = box;
-        const { w, h }       = dispSize;
+        const { w, h } = dispSize;
         const s = { position: "absolute", background: "rgba(0,0,0,0.58)", pointerEvents: "none" };
         return (
             <>

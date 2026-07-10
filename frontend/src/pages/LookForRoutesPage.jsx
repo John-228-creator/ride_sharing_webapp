@@ -7,17 +7,18 @@ import LocationPicker from "../components/LocationPicker.jsx";
 import "../styles/AddPassenger.css";
 import "../styles/Routes.css";
 
+
 const LookForRoutesPage = () => {
     const navigate = useNavigate();
     const { role } = getStoredAuth();
 
-    const [routes,         setRoutes]         = useState([]);
-    const [loading,        setLoading]        = useState(false);
-    const [error,          setError]          = useState(null);
-    const [departureLoc,   setDepartureLoc]   = useState(null);
+    const [routes, setRoutes] = useState([]);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
+    const [departureLoc, setDepartureLoc] = useState(null);
     const [destinationLoc, setDestinationLoc] = useState(null);
-    const [timeFrom,       setTimeFrom]       = useState("");
-    const [timeTo,         setTimeTo]         = useState("");
+    const [timeFrom, setTimeFrom] = useState("");
+    const [timeTo, setTimeTo] = useState("");
 
     const fetchRoutes = async () => {
         setLoading(true);
@@ -39,8 +40,12 @@ const LookForRoutesPage = () => {
                 params.destination_place = destinationLoc.label.trim();
             }
 
-            if (timeFrom) params.departure_time_from = timeFrom;
-            if (timeTo)   params.departure_time_to   = timeTo;
+            if (timeFrom) {
+                params.departure_time_from = timeFrom;
+            }
+            if (timeTo) {
+                params.departure_time_to = timeTo;
+            }
 
             const res = await getAllRoutes(params);
             setRoutes(res.data.data ?? []);
@@ -52,7 +57,9 @@ const LookForRoutesPage = () => {
     };
 
     useEffect(() => {
-        if (isLoggedAsUser()) fetchRoutes();
+        if ( isLoggedAsUser() ) {
+            fetchRoutes();
+        }
     }, []);
 
     if (!role) {
@@ -84,11 +91,19 @@ const LookForRoutesPage = () => {
                 <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center" }}>
                     <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "3px", minWidth: "180px" }}>
                         <label className="form-label">Plecare dupa</label>
-                        <input type="datetime-local" value={timeFrom} onChange={e => setTimeFrom(e.target.value)} style={{ margin: "0" }} />
+                        <input
+                            type="datetime-local"
+                            value={timeFrom}
+                            onChange={e => setTimeFrom(e.target.value)}
+                            style={{ margin: "0" }} />
                     </div>
                     <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "3px", minWidth: "180px" }}>
                         <label className="form-label">Plecare inainte de</label>
-                        <input type="datetime-local" value={timeTo} onChange={e => setTimeTo(e.target.value)} style={{ margin: "0" }} />
+                        <input
+                            type="datetime-local"
+                            value={timeTo}
+                            onChange={e => setTimeTo(e.target.value)}
+                            style={{ margin: "0" }} />
                     </div>
                 </div>
 
@@ -96,7 +111,7 @@ const LookForRoutesPage = () => {
             </form>
 
             {loading && <p className="page-status">Se incarca rutele...</p>}
-            {error   && <p className="error-msg">{error}</p>}
+            {error && <p className="error-msg">{error}</p>}
             {!loading && !error && routes.length === 0 && (
                 <p className="page-status">Nu exista rute disponibile.</p>
             )}

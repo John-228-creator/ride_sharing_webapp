@@ -6,26 +6,37 @@ import UserAvatar from "../components/ui/UserAvatar.jsx";
 import "../styles/AddPassenger.css";
 import "../styles/Routes.css";
 
+
 const PassengerProfilePage = () => {
     const { id }   = useParams();
     const navigate = useNavigate();
 
     const [passenger, setPassenger] = useState(null);
-    const [loading,   setLoading]   = useState(true);
-    const [error,     setError]     = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         const passengerId = parseInt(id);
-        if (isNaN(passengerId)) { setError("ID invalid."); setLoading(false); return; }
+        if (isNaN(passengerId)) {
+            setError("ID invalid.");
+            setLoading(false);
+            return;
+        }
         getPassengerById(passengerId)
             .then(res => setPassenger(res.data.data))
             .catch(err => setError(err.response?.data?.detail ?? err.message))
             .finally(() => setLoading(false));
     }, [id]);
 
-    if (loading) return <p className="page-status">Se incarca profilul...</p>;
-    if (error)   return <p className="error-msg" style={{ textAlign: "center", marginTop: "60px" }}>{error}</p>;
-    if (!passenger) return <p className="page-status">Pasagerul nu a fost gasit.</p>;
+    if (loading) {
+        return <p className="page-status">Se incarca profilul...</p>;
+    }
+    if (error) {
+        return <p className="error-msg" style={{textAlign: "center", marginTop: "60px"}}>{error}</p>;
+    }
+    if (!passenger) {
+        return <p className="page-status">Pasagerul nu a fost gasit.</p>;
+    }
 
     return (
         <>
@@ -33,7 +44,11 @@ const PassengerProfilePage = () => {
 
             <div className="profile-banner">
                 <div className="profile-avatar">
-                    <UserAvatar profile_picture={passenger.profile_picture} first_name={passenger.first_name} last_name={passenger.last_name} />
+                    <UserAvatar
+                        profile_picture={passenger.profile_picture}
+                        first_name={passenger.first_name}
+                        last_name={passenger.last_name}
+                    />
                 </div>
                 <div>
                     <h2 className="profile-name">{passenger.first_name} {passenger.last_name}</h2>

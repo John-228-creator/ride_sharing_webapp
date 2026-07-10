@@ -7,11 +7,12 @@ import StatusMessage from "./ui/StatusMessage.jsx";
  * Form for submitting or editing a rating.
  * Pass `existing` (rating object) to edit; omit for creation.
  */
+
 const RatingForm = ({ driverId, passengerId, existing, onDone }) => {
-    const [rating,      setRating]      = useState(existing?.rating ?? 5);
+    const [rating, setRating] = useState(existing?.rating ?? 5);
     const [description, setDescription] = useState(existing?.description ?? "");
-    const [msg,         setMsg]         = useState(null);
-    const [ok,          setOk]          = useState(null);
+    const [msg, setMsg] = useState(null);
+    const [ok, setOk] = useState(null);
 
     const handleSubmit = async (e) => {
         e.preventDefault();

@@ -1,9 +1,9 @@
-/* ===========================================================
+/* ==============================================
    AddPassenger / Profile / Form shared styles
    Uses CSS variables from index.css
-   =========================================================== */
+   ============================================== */
 
-/* -- Passenger list ----------------------------------------- */
+/* Passenger list */
 .passenger-text {
     text-align: center;
     margin: 60px auto 40px;
@@ -22,7 +22,11 @@
     padding: 4px 0;
 }
 
-.passenger-card-left  { margin: 14px 0 14px 20px; flex: 1; }
+.passenger-card-left  {
+    margin: 14px 0 14px 20px;
+    flex: 1;
+}
+
 .passenger-card-right {
     display: flex;
     align-items: center;
@@ -40,21 +44,33 @@
     font-weight: 500;
 }
 
-.passenger-email        { display: flex; align-items: center; gap: 6px; }
-.passenger-email h3     { margin: 0; font-size: 0.95rem; }
+.passenger-email {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
 
-/* -- Action buttons ----------------------------------------- */
+.passenger-email h3 {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* Action buttons */
 .update-passenger-button {
     background-color: var(--sea);
     color: #fff;
 }
-.update-passenger-button:hover { background-color: var(--sea-h); }
+.update-passenger-button:hover {
+    background-color: var(--sea-h);
+}
 
 .delete-passenger-button {
     background-color: #7f1d1d;
     color: #fca5a5;
 }
-.delete-passenger-button:hover { background-color: #991b1b; }
+.delete-passenger-button:hover {
+    background-color: #991b1b;
+}
 
 .add-passenger-button {
     display: block;
@@ -67,9 +83,11 @@
     font-weight: 600;
     border-radius: var(--radius);
 }
-.add-passenger-button:hover { background-color: #166534; }
+.add-passenger-button:hover {
+    background-color: #166534;
+}
 
-/* -- Form container ----------------------------------------- */
+/*  Form container */
 .add-passenger-form {
     width: min(560px, 90%);
     margin: 40px auto 24px;
@@ -93,16 +111,20 @@
     margin: 0;
 }
 
-.add-passenger-form input:focus { border-color: var(--primary); }
+.add-passenger-form input:focus {
+    border-color: var(--primary);
+}
 
 /* Side-by-side inputs */
 .social-media-inputs {
     display: flex;
     gap: 10px;
 }
-.social-media-inputs input { flex: 1; }
+.social-media-inputs input {
+    flex: 1;
+}
 
-/* -- Form submit / cancel button row ----------------------- */
+/* Form submit / cancel button row */
 .form-btn-row {
     display: flex;
     justify-content: center;
@@ -123,18 +145,22 @@
     cursor: pointer;
     transition: background-color 0.15s ease, transform 0.12s ease;
 }
-.add-passenger-form-button:hover { background-color: var(--primary-h); }
+.add-passenger-form-button:hover {
+    background-color: var(--primary-h);
+}
 
 /* Secondary / cancel variant */
 .add-passenger-form-button.btn-secondary {
     background-color: var(--surface-2);
     color: var(--text-muted);
 }
-.add-passenger-form-button.btn-secondary:hover { background-color: #3e3e4d; color: var(--text); }
+.add-passenger-form-button.btn-secondary:hover {
+    background-color: #3e3e4d; color: var(--text);
+}
 
 .form-page-title { margin-top: 48px; }
 
-/* -- Avatar Picker ------------------------------------------ */
+/* Avatar Picker */
 .avatar-picker {
     display: flex;
     flex-direction: column;
@@ -159,12 +185,18 @@
     font-weight: 500;
     background: transparent;
     padding: 0;
-    height: 110px;
-    width: 110px;
     transition: border-color 0.2s, color 0.2s;
 }
-.avatar-placeholder:hover { border-color: var(--sea); color: var(--sea); transform: none; }
-.avatar-placeholder svg   { width: 34px; height: 34px; stroke: currentColor; }
+.avatar-placeholder:hover {
+    border-color: var(--sea);
+    color: var(--sea);
+    transform: none;
+}
+.avatar-placeholder svg {
+    width: 34px;
+    height: 34px;
+    stroke: currentColor;
+}
 
 /* Error */
 .avatar-error {
@@ -175,7 +207,7 @@
     max-width: 420px;
 }
 
-/* -- Crop editor -------------------------------------------- */
+/* Crop editor */
 .avatar-crop-wrapper {
     display: flex;
     flex-direction: column;
@@ -207,7 +239,7 @@
     max-width: 100%;
 }
 
-/* -- Bounding box ------------------------------------------- */
+/* Bounding box */
 .crop-box {
     position: absolute;
     box-sizing: border-box;
@@ -231,10 +263,30 @@
     background: rgba(255,255,255,0.18);
     pointer-events: none;
 }
-.crop-grid-h1 { top: 33.33%; left: 0; right: 0; height: 1px; }
-.crop-grid-h2 { top: 66.66%; left: 0; right: 0; height: 1px; }
-.crop-grid-v1 { left: 33.33%; top: 0; bottom: 0; width: 1px; }
-.crop-grid-v2 { left: 66.66%; top: 0; bottom: 0; width: 1px; }
+.crop-grid-h1 {
+    top: 33.33%;
+    left: 0;
+    right: 0;
+    height: 1px;
+}
+.crop-grid-h2 {
+    top: 66.66%;
+    left: 0;
+    right: 0;
+    height: 1px;
+}
+.crop-grid-v1 {
+    left: 33.33%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+}
+.crop-grid-v2 {
+    left: 66.66%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+}
 
 /* Corner handles */
 .crop-handle {
@@ -246,12 +298,28 @@
     z-index: 2;
     box-shadow: 0 0 0 1px rgba(0,0,0,0.4);
 }
-.crop-handle-tl { top: -7px;  left: -7px;  cursor: nwse-resize; }
-.crop-handle-tr { top: -7px;  right: -7px; cursor: nesw-resize; }
-.crop-handle-bl { bottom: -7px; left: -7px;  cursor: nesw-resize; }
-.crop-handle-br { bottom: -7px; right: -7px; cursor: nwse-resize; }
+.crop-handle-tl {
+    top: -7px;
+    left: -7px;
+    cursor: nwse-resize;
+}
+.crop-handle-tr {
+    top: -7px;
+    right: -7px;
+    cursor: nesw-resize;
+}
+.crop-handle-bl {
+    bottom: -7px;
+    left: -7px;
+    cursor: nesw-resize;
+}
+.crop-handle-br {
+    bottom: -7px;
+    right: -7px;
+    cursor: nwse-resize;
+}
 
-/* -- Crop action buttons ------------------------------------ */
+/* Crop action buttons */
 .avatar-crop-actions {
     display: flex;
     gap: 10px;
@@ -272,15 +340,20 @@
     background-color: var(--sea);
     color: #fff;
 }
-.avatar-btn-confirm:hover { background-color: var(--sea-h); }
+.avatar-btn-confirm:hover {
+    background-color: var(--sea-h);
+}
 
 .avatar-btn-cancel {
     background-color: var(--surface-2);
     color: var(--text-muted);
 }
-.avatar-btn-cancel:hover { background-color: #3e3e4d; color: var(--text); }
+.avatar-btn-cancel:hover {
+    background-color: #3e3e4d;
+    color: var(--text);
+}
 
-/* -- Done state --------------------------------------------- */
+/* Done state  */
 .avatar-done {
     display: flex;
     flex-direction: column;
@@ -309,11 +382,14 @@
     color: var(--text-muted);
     font-size: 0.82rem;
 }
-.avatar-btn-change:hover { background-color: #3e3e4d; color: var(--text); }
+.avatar-btn-change:hover {
+    background-color: #3e3e4d;
+    color: var(--text);
+}
 
-/* ===========================================================
+/* ============
    Profile page
-   =========================================================== */
+   ============ */
 .profile-banner {
     display: flex;
     align-items: center;
@@ -325,7 +401,9 @@
     border-radius: var(--radius-lg);
 }
 
-.profile-avatar { flex-shrink: 0; }
+.profile-avatar {
+    flex-shrink: 0;
+}
 
 .profile-avatar-img {
     width: 86px;
@@ -335,22 +413,17 @@
     border: 3px solid var(--primary);
 }
 
-.profile-avatar-placeholder {
-    width: 86px;
-    height: 86px;
-    border-radius: 50%;
-    background: var(--primary);
-    color: #fff;
-    font-size: 1.8rem;
+.profile-name {
+    color: var(--text);
+    margin: 0 0 4px;
+    font-size: 1.35rem;
     font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    letter-spacing: 2px;
 }
-
-.profile-name { color: var(--text); margin: 0 0 4px; font-size: 1.35rem; font-weight: 700; }
-.profile-sub  { color: var(--text-muted); margin: 2px 0; font-size: 0.88rem; }
+.profile-sub  {
+    color: var(--text-muted);
+    margin: 2px 0;
+    font-size: 0.88rem;
+}
 
 .profile-info-card {
     background: var(--surface);
@@ -368,8 +441,12 @@
     border-bottom: 1px solid var(--border);
     font-size: 0.92rem;
 }
-.profile-row:last-child { border-bottom: none; }
-.profile-row span:first-child { color: var(--text-muted); }
+.profile-row:last-child {
+    border-bottom: none;
+}
+.profile-row span:first-child {
+    color: var(--text-muted);
+}
 
 .profile-actions {
     display: flex;
@@ -385,7 +462,10 @@
     font-weight: 500;
     border-radius: var(--radius);
 }
-.profile-actions button:hover { opacity: 0.88; transform: none; }
+.profile-actions button:hover {
+    opacity: 0.88;
+    transform: none;
+}
 
 /* Upgrade section */
 .upgrade-section {
@@ -395,4 +475,7 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
 }
-.upgrade-section h3 { margin: 0 0 14px; font-size: 1rem; }
+.upgrade-section h3 {
+    margin: 0 0 14px;
+    font-size: 1rem;
+}

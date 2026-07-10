@@ -5,17 +5,18 @@ import { openChatSocket } from "../api/chat.js";
  * Manages the WebSocket lifecycle for a single chat conversation.
  *
  * Returns:
- *   messages      - ordered MessageOut[]
- *   connected     - boolean  (current user's socket is open)
- *   isOtherOnline - boolean  (the other person has an active chat socket)
- *   send(text)    - sends a chat message; returns false if not connected
- *   error         - string | null
+ *   messages - ordered MessageOut[]
+ *   connected - boolean (current user's socket is open)
+ *   isOtherOnline - boolean (the other person has an active chat socket)
+ *   send(text) - sends a chat message; returns false if not connected
+ *   error - string | null
  */
+
 const useChat = (otherUserId) => {
-    const [messages,      setMessages]      = useState([]);
-    const [connected,     setConnected]     = useState(false);
+    const [messages, setMessages] = useState([]);
+    const [connected, setConnected] = useState(false);
     const [isOtherOnline, setIsOtherOnline] = useState(false);
-    const [error,         setError]         = useState(null);
+    const [error, setError]  = useState(null);
     const wsRef = useRef(null);
 
     const handlePacket = useCallback((packet) => {
@@ -32,7 +33,7 @@ const useChat = (otherUserId) => {
             });
 
         } else if (packet.type === "read") {
-            // Other person read our messages — mark all as read in local state
+            // Other person read our messages: mark all as read in local state
             setMessages(prev =>
                 prev.map(m =>
                     m.receiver_id === packet.by_user_id ? { ...m, is_read: true } : m
@@ -57,9 +58,12 @@ const useChat = (otherUserId) => {
         const ws = openChatSocket(otherUserId);
         wsRef.current = ws;
 
-        ws.onopen    = () => { setConnected(true); setError(null); };
-        ws.onclose   = () => { setConnected(false); };
-        ws.onerror   = () => { setError("Conexiune pierduta. Reincarca pagina."); setConnected(false); };
+        ws.onopen = () => { setConnected(true); setError(null); };
+        ws.onclose = () => { setConnected(false); };
+        ws.onerror = () => {
+            setError("Conexiune pierduta. Reincarca pagina.");
+            setConnected(false);
+        };
         ws.onmessage = (e) => {
             try { handlePacket(JSON.parse(e.data)); }
             catch { /* ignore malformed frames */ }
@@ -67,7 +71,9 @@ const useChat = (otherUserId) => {
 
         return () => {
             ws.onopen = ws.onclose = ws.onerror = ws.onmessage = null;
-            if (ws.readyState <= WebSocket.OPEN) ws.close();
+            if (ws.readyState <= WebSocket.OPEN) {
+                ws.close();
+            }
             wsRef.current = null;
         };
     }, [otherUserId, handlePacket]);

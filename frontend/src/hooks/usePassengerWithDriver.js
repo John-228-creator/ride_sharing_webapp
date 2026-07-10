@@ -6,8 +6,8 @@ import { getPassengerById, getDriverByPassengerId } from "../api/users.js";
  *
  * Returns { passenger, driverId, loading }
  *   passenger - PassengerOut | null
- *   driverId  - Driver PK | null  (null means not a driver)
- *   loading   - boolean
+ *   driverId - Driver PK | null  (null means not a driver)
+ *   loading - boolean
  */
 
 const usePassengerWithDriver = (passengerId) => {
@@ -23,7 +23,9 @@ const usePassengerWithDriver = (passengerId) => {
             getDriverByPassengerId(passengerId).catch(() => null),
         ]).then(([pasRes, drvRes]) => {
             setPassenger(pasRes.data.data);
-            if (drvRes) setDriverId(drvRes.data.data?.driver_id ?? drvRes.data.data?.id ?? null);
+            if (drvRes) {
+                setDriverId(drvRes.data.data?.driver_id ?? drvRes.data.data?.id ?? null);
+            }
         }).catch(() => setPassenger(null))
           .finally(() => setLoading(false));
     }, [passengerId]);

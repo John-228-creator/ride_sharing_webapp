@@ -5,12 +5,14 @@ import { Navigation, RefreshCw, ArrowRight } from "lucide-react";
 import { FitBounds, pinIcon } from "../utils/mapUtils.js";
 import "../styles/RouteMapModal.css";
 
+
 // The public OSRM demo server caps alternatives at 3.
 // Using a higher number causes it to silently return only the main route.
-const OSRM            = "https://router.project-osrm.org/route/v1/driving";
+
+const OSRM = "https://router.project-osrm.org/route/v1/driving";
 const MAX_ALTERNATIVES = 3;
 
-const fmtKm  = (m) => (m / 1000).toFixed(1) + " km";
+const fmtKm = (m) => (m / 1000).toFixed(1) + " km";
 const fmtMin = (s) => {
     const m = Math.round(s / 60);
     return m < 60 ? `${m} min` : `${Math.floor(m / 60)}h ${m % 60}min`;
@@ -20,21 +22,22 @@ const fmtMin = (s) => {
  * RoutePathPicker
  *
  * Props:
- *   depLat, depLng, destLat, destLng  — endpoint coordinates
- *   value                             — current JSON string (used on re-render)
- *   onChange                          — called with JSON string of [[lng,lat],...] or null
+ *   depLat, depLng, destLat, destLng - endpoint coordinates
+ *   value - current JSON string (used on re-render)
+ *   onChange - called with JSON string of [[lng,lat], ...] or null
  */
-const RoutePathPicker = ({ depLat, depLng, destLat, destLng, value, onChange }) => {
-    const [routes,   setRoutes]   = useState([]);
+
+const RoutePathPicker = ({ depLat, depLng, destLat, destLng, onChange }) => {
+    const [routes, setRoutes] = useState([]);
     const [selected, setSelected] = useState(null);
-    const [loading,  setLoading]  = useState(true);
-    const [error,    setError]    = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
     const [retryKey, setRetryKey] = useState(0);   // incrementing triggers re-fetch
 
     const onChangeRef = useRef(onChange);
     useEffect(() => { onChangeRef.current = onChange; }, [onChange]);
 
-    const depPos  = [depLat,  depLng];
+    const depPos = [depLat,  depLng];
     const destPos = [destLat, destLng];
 
     useEffect(() => {
@@ -85,8 +88,10 @@ const RoutePathPicker = ({ depLat, depLng, destLat, destLng, value, onChange }) 
             .finally(() => { if (!cancelled) setLoading(false); });
 
         return () => { cancelled = true; };
+
     // retryKey is included so the user can force a re-fetch
     // eslint-disable-next-line react-hooks/exhaustive-deps
+
     }, [depLat, depLng, destLat, destLng, retryKey]);
 
     const pick = (i) => {
@@ -105,7 +110,8 @@ const RoutePathPicker = ({ depLat, depLng, destLat, destLng, value, onChange }) 
 
     if (loading) return (
         <p className="page-status icon-label">
-            <Navigation size={13} /> Se calculeaza traseele...
+            <Navigation size={13} />
+            Se calculeaza traseele...
         </p>
     );
 
@@ -118,14 +124,16 @@ const RoutePathPicker = ({ depLat, depLng, destLat, destLng, value, onChange }) 
                     className="rpp-action-btn"
                     onClick={() => setRetryKey(k => k + 1)}
                 >
-                    <RefreshCw size={13} /> Reincerca
+                    <RefreshCw size={13} />
+                    Reincerca
                 </button>
                 <button
                     type="button"
                     className="rpp-action-btn rpp-action-btn--ghost"
                     onClick={skipPath}
                 >
-                    <ArrowRight size={13} /> Continua fara traseu
+                    <ArrowRight size={13} />
+                    Continua fara traseu
                 </button>
             </div>
         </div>
@@ -162,8 +170,8 @@ const RoutePathPicker = ({ depLat, depLng, destLat, destLng, value, onChange }) 
                             key={i}
                             positions={r.geometry.coordinates.map(([lng, lat]) => [lat, lng])}
                             pathOptions={{
-                                color:   i === selected ? "var(--primary, #6366f1)" : "#555",
-                                weight:  i === selected ? 5 : 3,
+                                color: i === selected ? "var(--primary, #6366f1)" : "#555",
+                                weight: i === selected ? 5 : 3,
                                 opacity: i === selected ? 0.9 : 0.35,
                             }}
                             eventHandlers={{ click: () => pick(i) }}

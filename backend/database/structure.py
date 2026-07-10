@@ -24,7 +24,7 @@ class BaseModel(Model):
 
 
 # --------------------------------------------------------------------------------------
-# ---------------------------------------- USERS ---------------------------------------
+# -------------------------------------- USERS -----------------------------------------
 # --------------------------------------------------------------------------------------
 
 class Passenger(BaseModel):
@@ -59,17 +59,9 @@ class Driver(BaseModel):
 class Ratings(BaseModel):
     id = AutoField()
 
-    driver = ForeignKeyField(
-        Driver,
-        backref='ratings',
-        on_delete='CASCADE',
-        index=True
-    )
-
+    driver = ForeignKeyField(Driver, backref='ratings', on_delete='CASCADE', index=True)
     passenger = ForeignKeyField(Passenger, backref='given_ratings', on_delete='CASCADE')
-
     rating = IntegerField(null=False, constraints=[Check("rating >= 1 AND rating <= 5")])
-
     description = CharField(null=True, max_length=255)
 
     class Meta:
@@ -85,11 +77,7 @@ class Ratings(BaseModel):
 class Routes(BaseModel):
     id = AutoField()
 
-    driver = ForeignKeyField(
-        Driver,
-        backref='routes',
-        on_delete='CASCADE'
-    )
+    driver = ForeignKeyField(Driver, backref='routes', on_delete='CASCADE')
 
     departure_place = CharField(null=False, max_length=500, index=True)
     destination_place = CharField(null=False, max_length=500, index=True)
@@ -123,12 +111,12 @@ class Reservations(BaseModel):
 # --------------------------------------------------------------------------------------
 
 class Message(Model):
-    id        = AutoField()
-    sender    = ForeignKeyField(Passenger, backref='sent_messages',     on_delete='CASCADE', index=True)
-    receiver  = ForeignKeyField(Passenger, backref='received_messages', on_delete='CASCADE', index=True)
-    content   = TextField(null=False)
+    id = AutoField()
+    sender = ForeignKeyField(Passenger, backref='sent_messages', on_delete='CASCADE', index=True)
+    receiver = ForeignKeyField(Passenger, backref='received_messages', on_delete='CASCADE', index=True)
+    content = TextField(null=False)
     timestamp = DateTimeField(default=datetime.now, index=True)
-    is_read   = BooleanField(default=False)
+    is_read = BooleanField(default=False)
 
     class Meta:
         database   = db

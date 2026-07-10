@@ -1,30 +1,30 @@
-/* ------------------------------------------------------------
-   Global base - Ride sharing app
+/* -----------------------------
+   Global base - RideAndTalk
    Font: DM Sans (Google Fonts)
-   ------------------------------------------------------------ */
+   ----------------------------- */
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
 
-/* -- CSS variables ------------------------------------------ */
+/* CSS variables */
 :root {
-    --bg:          #18181c;
-    --surface:     #26262e;
-    --surface-2:   #32323d;
-    --border:      rgba(255,255,255,0.09);
-    --text:        #f0f0f2;
-    --text-muted:  #8e8ea0;
-    --primary:     #4c6ef5;
-    --primary-h:   #3b5bdb;
-    --success:     #20c997;
-    --danger:      #f03e3e;
-    --sea:         #20b2aa;
-    --sea-h:       #17a89f;
-    --radius:      8px;
-    --radius-lg:   12px;
-    --font:        'DM Sans', system-ui, sans-serif;
+    --bg: #18181c;
+    --surface: #26262e;
+    --surface-2: #32323d;
+    --border: rgba(255,255,255,0.09);
+    --text: #f0f0f2;
+    --text-muted: #8e8ea0;
+    --primary: #4c6ef5;
+    --primary-h: #3b5bdb;
+    --success: #20c997;
+    --danger: #f03e3e;
+    --sea: #20b2aa;
+    --sea-h: #17a89f;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --font: 'DM Sans', system-ui, sans-serif;
 }
 
-/* -- Reset & base ------------------------------------------- */
+/* Reset & base */
 *, *::before, *::after { box-sizing: border-box; }
 
 html, body {
@@ -41,7 +41,7 @@ html, body {
 
 #root { width: 100%; }
 
-/* -- Headings ----------------------------------------------- */
+/* Headings */
 h1 {
     color: var(--text);
     font-size: 2rem;
@@ -50,10 +50,16 @@ h1 {
     letter-spacing: -0.02em;
 }
 
-h2 { color: var(--text); font-weight: 600; }
-h3 { color: var(--text); font-weight: 500; }
+h2 {
+    color: var(--text);
+    font-weight: 600;
+}
+h3 {
+    color: var(--text);
+    font-weight: 500;
+}
 
-/* -- Generic button base ------------------------------------ */
+/* Generic button base  */
 button {
     font-family: var(--font);
     font-size: 0.9rem;
@@ -68,10 +74,14 @@ button {
     transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
 }
 
-button:hover  { transform: scale(1.02); }
-button:active { transform: scale(0.98); }
+button:hover  {
+    transform: scale(1.02);
+}
+button:active {
+    transform: scale(0.98);
+}
 
-/* -- Form inputs -------------------------------------------- */
+/* Form inputs */
 input, textarea, select {
     font-family: var(--font);
     font-size: 0.95rem;
@@ -88,7 +98,7 @@ input:focus, textarea:focus, select:focus {
     border-color: var(--primary);
 }
 
-/* -- Login / Register shared form -------------------------- */
+/* Login / Register shared form */
 .login-form {
     width: min(440px, 90%);
     margin: 80px auto 40px;
@@ -116,9 +126,11 @@ input:focus, textarea:focus, select:focus {
     border-radius: var(--radius);
 }
 
-.login-form button:hover { background-color: var(--primary-h); }
+.login-form button:hover {
+    background-color: var(--primary-h);
+}
 
-/* -- Status messages ---------------------------------------- */
+/* Status messages */
 .success-msg {
     text-align: center;
     color: var(--success);

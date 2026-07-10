@@ -1,70 +1,56 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate, NavLink } from "react-router-dom";
-import { invalidate } from "../api/authApi.js";
+import { logout, getMe } from "../api/authApi.js";
 import { getPassengerById, getDriverById } from "../api/users.js";
 import { getUnreadCount } from "../api/chat.js";
-import { getStoredAuth } from "../utils/auth.js";
 import { getAvatarSrc, getInitials } from "../utils/avatar.js";
 import "../styles/Navbar.css";
 import "../styles/Chat.css";
 
+
 const Navbar = () => {
     const navigate = useNavigate();
-    const [loggedIn,  setLoggedIn]  = useState(!!localStorage.getItem("token"));
-    const [role,      setRole]      = useState(localStorage.getItem("role"));
+    const [loggedIn, setLoggedIn]  = useState(false);
+    const [role, setRole] = useState(null);
     const [avatarSrc, setAvatarSrc] = useState(null);
-    const [initials,  setInitials]  = useState("");
-    const [unread,    setUnread]    = useState(0);
+    const [initials, setInitials] = useState("");
+    const [unread, setUnread] = useState(0);
     const notifyWsRef = useRef(null);
+    const isLoggedInRef = useRef(false);  // stable ref for the WS reconnect closure
 
-    const fetchAvatar = async () => {
-        const { passengerId, driverId, role: r } = getStoredAuth();
-        if (!passengerId) return;
+    const fetchAvatar = async (role, id) => {
         try {
-            const res  = r === "driver"
-                ? await getDriverById(driverId)
-                : await getPassengerById(passengerId);
+            const res = role === "driver"
+                ? await getDriverById(id)
+                : await getPassengerById(id);
+
             const user = res.data.data;
             setInitials(getInitials(user.first_name, user.last_name));
             setAvatarSrc(getAvatarSrc(user.profile_picture));
-        } catch {}
+        } catch { /* empty */ }
     };
 
-    /**
-     * Close any existing notify socket, then open a fresh one.
-     * Always calling closeNotifySocket() first prevents the double-open
-     * that was caused by the previous code calling openNotifySocket() both
-     * inside the effect body and inside updateAuth.
-     */
     const openNotifySocket = () => {
-        const token = localStorage.getItem("token");
-        if (!token) return;
-
-        // Fetch current count immediately to cover the gap before WS handshake
         getUnreadCount()
             .then(res => setUnread(res.data.data ?? 0))
             .catch(() => {});
 
-        const ws = new WebSocket(
-            `ws://localhost:8000/messages/ws/notify?token=${token}`
-        );
+        const ws = new WebSocket("ws://localhost:8000/messages/ws/notify");
         notifyWsRef.current = ws;
 
         ws.onmessage = (e) => {
             try {
                 const packet = JSON.parse(e.data);
                 if (packet.type === "unread") setUnread(packet.count ?? 0);
-            } catch {}
+            } catch { /* empty */ }
         };
 
         ws.onclose = () => {
-            // Only auto-reconnect if this socket is still the current one
-            // (prevents stale timers from re-opening after logout)
             if (notifyWsRef.current !== ws) return;
             notifyWsRef.current = null;
-            if (localStorage.getItem("token")) {
+            if (isLoggedInRef.current) {
                 setTimeout(() => {
-                    if (localStorage.getItem("token")) openNotifySocket();
+                    if (isLoggedInRef.current) openNotifySocket();
                 }, 5000);
             }
         };
@@ -73,54 +59,55 @@ const Navbar = () => {
     const closeNotifySocket = () => {
         const ws = notifyWsRef.current;
         if (ws) {
-            ws.onclose = null;   // prevent the auto-reconnect from firing
+            ws.onclose = null;
             ws.close();
             notifyWsRef.current = null;
         }
     };
 
     useEffect(() => {
-        // Auth state change handler — fired when login/logout dispatches "authChanged"
-        const updateAuth = () => {
-            const loggedNow = !!localStorage.getItem("token");
-            const roleNow   = localStorage.getItem("role");
-            setLoggedIn(loggedNow);
-            setRole(roleNow);
+        const updateAuth = async () => {
+            try {
+                const res  = await getMe();
+                const { id, role } = res.data;
 
-            // Always tear down the old socket first to avoid duplicates
-            closeNotifySocket();
+                isLoggedInRef.current = true;
+                setLoggedIn(true);
+                setRole(role);
 
-            if (loggedNow) {
-                fetchAvatar();
+                closeNotifySocket();
+                fetchAvatar(role, id);
                 openNotifySocket();
-            } else {
+            } catch {
+                // getMe() throws 401 when not logged in
+                isLoggedInRef.current = false;
+                setLoggedIn(false);
+                setRole(null);
                 setAvatarSrc(null);
                 setInitials("");
                 setUnread(0);
+                closeNotifySocket();
             }
         };
 
         window.addEventListener("authChanged", updateAuth);
-
-        // Initial mount — open socket once if already logged in
-        if (loggedIn) {
-            fetchAvatar();
-            openNotifySocket();
-        }
+        updateAuth();  // check auth on mount
 
         return () => {
             window.removeEventListener("authChanged", updateAuth);
             closeNotifySocket();
         };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const handleLogout = async () => {
-        const token = localStorage.getItem("token");
         closeNotifySocket();
-        if (token) { try { await invalidate({ token }); } catch {} }
-        localStorage.clear();
-        window.dispatchEvent(new Event("authChanged"));
+        isLoggedInRef.current = false;
+        try { await logout(); } catch { /* empty */ }
+        setLoggedIn(false);
+        setRole(null);
+        setAvatarSrc(null);
+        setInitials("");
+        setUnread(0);
         navigate("/");
     };
 
@@ -147,10 +134,19 @@ const Navbar = () => {
                 <nav className="navbar-links">
                     {!loggedIn && link("/", "Rute")}
                     {loggedIn && role === "passenger" && (
-                        <>{link("/", "Rute")}{link("/my-reservations", "Rezervarile mele")}{chatsLink}</>
+                        <>
+                            {link("/", "Rute")}
+                            {link("/my-reservations", "Rezervarile mele")}
+                            {chatsLink}
+                        </>
                     )}
                     {loggedIn && role === "driver" && (
-                        <>{link("/", "Rute")}{link("/my-reservations", "Rezervarile mele")}{link("/my-routes", "Rutele mele")}{chatsLink}</>
+                        <>
+                            {link("/", "Rute")}
+                            {link("/my-reservations", "Rezervarile mele")}
+                            {link("/my-routes", "Rutele mele")}
+                            {chatsLink}
+                        </>
                     )}
                 </nav>
 

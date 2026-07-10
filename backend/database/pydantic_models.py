@@ -146,8 +146,8 @@ class RoutesCreate(BaseModel):
     departure_place: str = Field(...)
     destination_place: str = Field(...)
 
-    departure_lat:   Optional[float] = None
-    departure_lng:   Optional[float] = None
+    departure_lat: Optional[float] = None
+    departure_lng: Optional[float] = None
     destination_lat: Optional[float] = None
     destination_lng: Optional[float] = None
 
@@ -174,8 +174,8 @@ class RoutesOut(BaseModel):
     departure_place: str
     destination_place: str
 
-    departure_lat:   Optional[float] = None
-    departure_lng:   Optional[float] = None
+    departure_lat: Optional[float] = None
+    departure_lng: Optional[float] = None
     destination_lat: Optional[float] = None
     destination_lng: Optional[float] = None
 
@@ -193,8 +193,8 @@ class RoutesUpdate(BaseModel):
     departure_place: Optional[str] = None
     destination_place: Optional[str] = None
 
-    departure_lat:   Optional[float] = None
-    departure_lng:   Optional[float] = None
+    departure_lat: Optional[float] = None
+    departure_lng: Optional[float] = None
     destination_lat: Optional[float] = None
     destination_lng: Optional[float] = None
 
@@ -215,18 +215,18 @@ class RoutesQuery(BaseModel):
     destination_place: Optional[str] = None
 
     departure_time_from: Optional[datetime] = None
-    departure_time_to:   Optional[datetime] = None
+    departure_time_to: Optional[datetime] = None
 
     include_past: bool = False
 
     seats: Optional[int] = None
     route_path: Optional[str] = None
 
-    departure_lat:   Optional[float] = None
-    departure_lng:   Optional[float] = None
+    departure_lat: Optional[float] = None
+    departure_lng: Optional[float] = None
     destination_lat: Optional[float] = None
     destination_lng: Optional[float] = None
-    radius_km:       Optional[float] = 30.0
+    radius_km: Optional[float] = None
 
 
 # --------------------------------------------------
@@ -263,26 +263,26 @@ class ReservationsDelete(BaseModel):
 # --------------------------------------------------
 
 class MessageOut(BaseModel):
-    id:          int
-    sender_id:   int
+    id: int
+    sender_id: int
     receiver_id: int
-    content:     str
-    timestamp:   datetime
-    is_read:     bool
+    content: str
+    timestamp: datetime
+    is_read: bool
 
     model_config = {"from_attributes": True}
 
 
 class ConversationOut(BaseModel):
     """Summary row for the conversations list."""
-    other_user_id:   int
-    first_name:      str
-    last_name:       str
-    email:           str
+    other_user_id: int
+    first_name: str
+    last_name: str
+    email: str
     profile_picture: Optional[str] = None
-    last_message:    str
-    last_timestamp:  datetime
-    unread_count:    int
+    last_message: str
+    last_timestamp: datetime
+    unread_count: int
 
 
 # --------------------------------------------------

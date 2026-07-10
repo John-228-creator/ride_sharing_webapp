@@ -2,20 +2,21 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { postReservation, getDriverById, getRatings } from "../api/users.js";
 import { getStoredAuth, isLoggedAsUser, isDriver } from "../utils/auth.js";
-import { Check, X, ArrowRight, MessageSquare } from "lucide-react";
+import { ArrowRight, MessageSquare } from "lucide-react";
 import RouteDetails, { RoutePlaces } from "./RouteDetails.jsx";
 import DriverAvatar from "./DriverAvatar.jsx";
 import RouteMapModal from "./RouteMapModal.jsx";
 import StatusMessage from "./ui/StatusMessage.jsx";
 
+
 /** A single route card shown in the public routes listing. */
 const RouteCard = ({ route, onBook }) => {
-    const [driver,    setDriver]    = useState(null);
+    const [driver, setDriver] = useState(null);
     const [avgRating, setAvgRating] = useState(null);
-    const [booking,   setBooking]   = useState(false);
-    const [bookMsg,   setBookMsg]   = useState(null);
-    const [bookOk,    setBookOk]    = useState(null);
-    const [showMap,   setShowMap]   = useState(false);
+    const [booking, setBooking] = useState(false);
+    const [bookMsg, setBookMsg] = useState(null);
+    const [bookOk, setBookOk] = useState(null);
+    const [showMap, setShowMap] = useState(false);
 
     const navigate = useNavigate();
     const { passengerId, driverId } = getStoredAuth();
@@ -54,13 +55,21 @@ const RouteCard = ({ route, onBook }) => {
     return (
         <>
             <div className="route-card" onClick={() => setShowMap(true)} style={{ cursor: "pointer" }}>
-                <RoutePlaces departure={route.departure_place} destination={route.destination_place} arrow={<ArrowRight size={16} />} />
+                <RoutePlaces
+                    departure={route.departure_place}
+                    destination={route.destination_place}
+                    arrow={<ArrowRight size={16} />}
+                />
 
                 <RouteDetails route={route} seatsLabel="locuri disponibile" />
 
                 <div className="route-card-bottom">
                     <div className="route-driver">
-                        <DriverAvatar driver={driver} avgRating={avgRating} driverId={route.driver_id} />
+                        <DriverAvatar
+                            driver={driver}
+                            avgRating={avgRating}
+                            driverId={route.driver_id}
+                        />
                         {driver?.car_model && (
                             <span className="driver-car">
                                 {driver.car_model}{driver.car_color ? ` - ${driver.car_color}` : ""}
@@ -70,7 +79,7 @@ const RouteCard = ({ route, onBook }) => {
 
                     {isLoggedAsUser() && (
                         <div className="route-book" style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-                            {/* Message button — shown for all logged-in users except own route */}
+                            {/* Message button, shown for all logged-in users except own route */}
                             {!isOwnRoute && driver && (
                                 <button
                                     className="update-passenger-button"
@@ -81,7 +90,8 @@ const RouteCard = ({ route, onBook }) => {
                                     }}
                                     title="Trimite mesaj soferului"
                                 >
-                                    <MessageSquare size={14} /> Mesaj
+                                    <MessageSquare size={14} />
+                                    Mesaj
                                 </button>
                             )}
 
@@ -91,7 +101,11 @@ const RouteCard = ({ route, onBook }) => {
                             ) : bookMsg ? (
                                 <StatusMessage ok={bookOk} msg={bookMsg} style={{ margin: 0 }} />
                             ) : (
-                                <button className="book-btn" onClick={e => { e.stopPropagation(); handleBook(); }} disabled={booking}>
+                                <button
+                                    className="book-btn"
+                                    onClick={e => { e.stopPropagation(); handleBook(); }}
+                                    disabled={booking}
+                                >
                                     {booking ? "..." : "Rezerva"}
                                 </button>
                             )}
@@ -99,7 +113,9 @@ const RouteCard = ({ route, onBook }) => {
                     )}
                 </div>
             </div>
-            {showMap && <RouteMapModal route={route} onClose={() => setShowMap(false)} />}
+            {showMap &&
+                <RouteMapModal route={route} onClose={() => setShowMap(false)}/>
+            }
         </>
     );
 };

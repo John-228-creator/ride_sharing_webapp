@@ -8,17 +8,21 @@ import RouteDetails, { RoutePlaces } from "../components/RouteDetails.jsx";
 import "../styles/AddPassenger.css";
 import "../styles/Routes.css";
 
+
 const RouteReservationsPage = () => {
     const navigate    = useNavigate();
     const { routeId } = useParams();
 
-    const [route,        setRoute]        = useState(null);
+    const [route, setRoute]  = useState(null);
     const [reservations, setReservations] = useState([]);
-    const [loading,      setLoading]      = useState(true);
-    const [error,        setError]        = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
-        if (!isDriver()) { navigate("/login"); return; }
+        if ( !isDriver() ) {
+            navigate("/login");
+            return;
+        }
         fetchData();
     }, [routeId]);
 

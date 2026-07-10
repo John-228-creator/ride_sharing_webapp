@@ -10,24 +10,29 @@ import StatusMessage from "../components/ui/StatusMessage.jsx";
 import "../styles/AddPassenger.css";
 import "../styles/Routes.css";
 
+
 const MyRoutesPage = () => {
     const navigate = useNavigate();
+
     const { driverId } = getStoredAuth();
 
-    const [routes,            setRoutes]            = useState([]);
+    const [routes, setRoutes] = useState([]);
     const [reservationCounts, setReservationCounts] = useState({});
-    const [oldRoutes,         setOldRoutes]         = useState([]);
-    const [oldCounts,         setOldCounts]         = useState({});
-    const [showOldRoutes,     setShowOldRoutes]     = useState(false);
-    const [loading,           setLoading]           = useState(true);
-    const [loadingOld,        setLoadingOld]        = useState(false);
-    const [creating,          setCreating]          = useState(false);
-    const [editRoute,         setEditRoute]         = useState(null);
-    const [pageMsg,           setPageMsg]           = useState(null);
-    const [pageOk,            setPageOk]            = useState(null);
+    const [oldRoutes, setOldRoutes] = useState([]);
+    const [oldCounts, setOldCounts] = useState({});
+    const [showOldRoutes, setShowOldRoutes] = useState(false);
+    const [loading, setLoading] = useState(true);
+    const [loadingOld, setLoadingOld]  = useState(false);
+    const [creating, setCreating] = useState(false);
+    const [editRoute, setEditRoute] = useState(null);
+    const [pageMsg, setPageMsg] = useState(null);
+    const [pageOk,  setPageOk] = useState(null);
 
     useEffect(() => {
-        if (!isDriver()) { navigate("/login"); return; }
+        if ( !isDriver() ) {
+            navigate("/login");
+            return;
+        }
         fetchRoutes();
     }, []);
 
@@ -48,7 +53,7 @@ const MyRoutesPage = () => {
     const fetchRoutes = async () => {
         setLoading(true);
         try {
-            const res    = await getDriverRoutes(driverId);
+            const res = await getDriverRoutes(driverId);
             const loaded = res.data.data ?? [];
             setRoutes(loaded);
             setReservationCounts(await fetchCounts(loaded));
@@ -63,7 +68,7 @@ const MyRoutesPage = () => {
     const fetchOldRoutes = async () => {
         setLoadingOld(true);
         try {
-            const res    = await getDriverRoutes(driverId, { include_past: true });
+            const res = await getDriverRoutes(driverId, { include_past: true });
             const loaded = res.data.data ?? [];
             setOldRoutes(loaded);
             setOldCounts(await fetchCounts(loaded));
@@ -118,7 +123,10 @@ const MyRoutesPage = () => {
             {creating && (
                 <RouteForm
                     driverId={driverId}
-                    onSave={() => { setCreating(false); fetchRoutes(); }}
+                    onSave={() => {
+                        setCreating(false);
+                        fetchRoutes();
+                    }}
                     onCancel={() => setCreating(false)}
                 />
             )}
@@ -127,7 +135,10 @@ const MyRoutesPage = () => {
                 <RouteForm
                     initial={editRoute}
                     driverId={driverId}
-                    onSave={() => { setEditRoute(null); fetchRoutes(); }}
+                    onSave={() => {
+                        setEditRoute(null);
+                        fetchRoutes();
+                    }}
                     onCancel={() => setEditRoute(null)}
                 />
             )}
@@ -145,7 +156,10 @@ const MyRoutesPage = () => {
                         key={route.id}
                         route={route}
                         reservationCount={reservationCounts[route.id] ?? null}
-                        onEdit={r => { setEditRoute(r); setCreating(false); }}
+                        onEdit={r => {
+                            setEditRoute(r);
+                            setCreating(false);
+                        }}
                         onDelete={handleDelete}
                         onCancelAll={handleCancelAll}
                         onDetails={id => navigate(`/my-routes/${id}/reservations`)}

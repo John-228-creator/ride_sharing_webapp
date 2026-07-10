@@ -1,8 +1,9 @@
-import os, jwt, redis
+import os, jwt, redis, json
 import time
 
+from urllib.parse import quote
 from dotenv import load_dotenv
-from fastapi import HTTPException, Header, Depends
+from fastapi import HTTPException, Depends, Cookie, Response
 from peewee import DoesNotExist
 
 from authorization.ROLES import ROLES
@@ -16,17 +17,12 @@ load_dotenv()
 JWT_SECRET = os.getenv("JWT_SECRET")
 JWT_ALGORITHM = os.getenv("JWT_ALGORITHM")
 JWT_EXP_DELTA_SECONDS = int(os.getenv("JWT_EXP_DELTA_SECONDS"))
-
 REDIS_HOST = os.getenv("REDIS_HOST")
 REDIS_PORT = int(os.getenv("REDIS_PORT"))
 
 # ---------------------- REDIS ----------------------
 
-pool = redis.ConnectionPool(
-    host=REDIS_HOST,
-    port=REDIS_PORT,
-    decode_responses=True
-)
+pool = redis.ConnectionPool(host=REDIS_HOST, port=REDIS_PORT, decode_responses=True)
 redis_client = redis.Redis(connection_pool=pool)
 
 
@@ -38,11 +34,45 @@ def decode_token(token):
     return jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
 
 
+def _set_cookies(response: Response, token: str):
+    """Set both auth cookies: the httpOnly JWT and the readable metadata cookie."""
+    token_fields = decode_token(token)
+    print(token_fields)
+
+    response.set_cookie(
+        key="access_token",
+        value=token,
+        httponly=True,
+        secure=False,
+        samesite="lax",
+        max_age=JWT_EXP_DELTA_SECONDS
+    )
+
+    meta = {
+        "role": token_fields["role"],
+        "id": token_fields["id"],
+        "passenger_id": token_fields["passenger_id"]
+    }
+
+    response.set_cookie(
+        key="auth_meta",
+        value=quote(json.dumps(meta)),
+        httponly=False,
+        secure=False,
+        samesite="lax",
+        max_age=JWT_EXP_DELTA_SECONDS
+    )
+
+
+def _clear_cookies(response: Response):
+    response.delete_cookie("access_token")
+    response.delete_cookie("auth_meta")
+
+
 # ------------------------ FUNCTIONS ------------------------
 
-def login(payload: Login) -> LoginOut:
+def login(payload: Login, response: Response) -> LoginOut:
     passenger = Passenger.get_or_none(Passenger.email == payload.email)
-
     if not passenger:
         raise HTTPException(status_code=404, detail="User not found")
 
@@ -52,17 +82,20 @@ def login(payload: Login) -> LoginOut:
     if not verify_password(payload.password, passenger.password):
         raise HTTPException(status_code=400, detail="Incorrect credentials")
 
-    userPayload = {
+    user_id = driver.id if driver else passenger.id
+
+    token_payload = {
         "email": payload.email,
         "role": role,
-        "id": driver.id if driver else passenger.id,
+        "id": user_id,
         "passenger_id": passenger.id,
         "exp": int(time.time()) + JWT_EXP_DELTA_SECONDS
     }
+    token = jwt.encode(token_payload, JWT_SECRET, algorithm=JWT_ALGORITHM)
 
-    token = jwt.encode(userPayload, JWT_SECRET, algorithm=JWT_ALGORITHM)
+    _set_cookies(response, token)
 
-    return LoginOut(success=True, message="User logged in successfully", token=token)
+    return LoginOut(success=True, message="User logged in successfully")
 
 
 def validate(payload: Validate) -> ValidateOut:
@@ -73,60 +106,56 @@ def validate(payload: Validate) -> ValidateOut:
         return ValidateOut(success=False, message=str(e))
 
 
-def invalidate(payload: Invalidate) -> InvalidateOut:
-    try:
-        data = jwt.decode(payload.token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
-        exp = data.get("exp", int(time.time() + 60))
-        ttl = max(exp - int(time.time()), 1)
-        redis_client.setex(payload.token, ttl, "blacklisted")
-        return InvalidateOut(success=True)
-    except jwt.InvalidTokenError:
-        return InvalidateOut(success=True)
+def invalidate(response: Response, access_token: Optional[str] = Cookie(None)) -> InvalidateOut:
+    if access_token:
+        try:
+            data = jwt.decode(access_token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
+            exp = data.get("exp", int(time.time() + 60))
+            ttl = max(exp - int(time.time()), 1)
+            redis_client.setex(access_token, ttl, "blacklisted")
+        except jwt.InvalidTokenError:
+            pass
+
+    _clear_cookies(response)
+    return InvalidateOut(success=True)
 
 
 # ----------------------- DEPENDENCIES ------------------------
 
-def require_user(authorization: Optional[str] = Header(None)) -> JwtTokenPayload:
-    if authorization is None:
+def require_user(access_token: Optional[str] = Cookie(None)) -> JwtTokenPayload:
+    if access_token is None:
         raise HTTPException(status_code=401, detail="You are not logged in")
 
-    if not authorization.startswith("Bearer "):
-        raise HTTPException(status_code=400, detail="Invalid authorization header")
-
-    token = authorization.split(" ")[1]
-
-    validation = validate(Validate(token=token))
+    validation = validate(Validate(token=access_token))
     if not validation.success:
         raise HTTPException(status_code=401, detail=validation.message)
 
-    return JwtTokenPayload(**(jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])))
+    return JwtTokenPayload(**(jwt.decode(access_token, JWT_SECRET, algorithms=[JWT_ALGORITHM])))
+
+
+def get_me(payload: JwtTokenPayload = Depends(require_user)) -> MeOut:
+    return MeOut(
+        id=payload.id,
+        role=payload.role,
+        passenger_id=payload.passenger_id,
+        email=payload.email
+    )
 
 
 def require_passenger(
     passenger_id: Optional[int] = None,
     payload: JwtTokenPayload = Depends(require_user)
 ) -> Passenger:
-    """
-    Resolve the authenticated user to their Passenger row.
-
-    Drivers ARE passengers: they have a linked Passenger record and must be
-    able to browse routes, make reservations, post ratings, and manage their
-    own passenger profile.  The token always carries `passenger_id` (the
-    Passenger PK) alongside `id` (which is the Driver PK for drivers), so we
-    can resolve the correct row for both roles without an extra join.
-    """
     if payload.role not in (ROLES["passenger"], ROLES["driver"]):
         raise HTTPException(status_code=403, detail="Invalid role")
 
-    pk = payload.effective_passenger_id  # Passenger PK regardless of role
+    pk = payload.effective_passenger_id
 
     try:
         passenger = Passenger.get_by_id(pk)
     except DoesNotExist:
         raise HTTPException(status_code=403, detail="Passenger record not found")
 
-    # Optional per-resource ownership guard (callers may supply passenger_id
-    # as a path/query param to restrict access to a specific passenger).
     if passenger_id is not None and passenger.id != passenger_id:
         raise HTTPException(status_code=403, detail="You are not the required passenger")
 
@@ -137,9 +166,8 @@ def require_driver(
     driver_id: Optional[int] = None,
     payload: JwtTokenPayload = Depends(require_user)
 ) -> Driver:
-
     payload_id = payload.id
-    role = payload.role
+    role       = payload.role
 
     if role != ROLES["driver"]:
         raise HTTPException(status_code=403, detail="Invalid role")

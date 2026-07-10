@@ -1,92 +1,102 @@
 import axios from 'axios';
 
+
 const usersApi = axios.create({
     baseURL: "http://localhost:8000",
     headers: {"Content-Type": "application/json"},
+    withCredentials: true
 });
 
-// Attach the JWT to every request automatically
-usersApi.interceptors.request.use(config => {
-    const token = localStorage.getItem('token');
-    if (token) config.headers.Authorization = `Bearer ${token}`;
-    return config;
-});
 
-const passengerRoute    = '/passengers';
-const driversRoute      = '/drivers';
-const ratingsRoute      = '/ratings';
-const routesRoute       = '/routes';
+const passengerRoute = '/passengers';
+const driversRoute = '/drivers';
+const ratingsRoute = '/ratings';
+const routesRoute = '/routes';
 const reservationsRoute = '/reservations';
+
 
 // -----------------------------------------------------------------------------------
 // Shared helper: builds a multipart/form-data payload for user profile updates.
-// fields    - plain key/value pairs (undefined/null/"" are skipped)
-// picture   - new File | null
-// clearPic  - boolean: when true, appends clear_picture="1"
+// fields - plain key/value pairs (undefined/null/"" are skipped)
+// picture - new File | null
+// clearPic - boolean: when true, appends clear_picture="1"
 // -----------------------------------------------------------------------------------
+
 const buildUserFormData = (fields, picture, clearPic) => {
     const fd = new FormData();
     Object.entries(fields).forEach(([k, v]) => {
         if (v !== undefined && v !== null && v !== "") fd.append(k, v);
     });
-    if (clearPic)   fd.append("clear_picture",   "1");
-    else if (picture) fd.append("profile_picture", picture);
+    if (clearPic) {
+        fd.append("clear_picture", "1");
+    }
+    else if (picture) {
+        fd.append("profile_picture", picture);
+    }
     return fd;
 };
 
-const multipartHeaders = { headers: { "Content-Type": "multipart/form-data" } };
+const multipartHeaders = {
+    headers: { "Content-Type": "multipart/form-data" }
+};
 
 
 // -----------------------------------------------------------------------------------
-// GET
+// ------------------------------------ GET ------------------------------------------
 // -----------------------------------------------------------------------------------
 
-export const getAllPassengers       = ()      => usersApi.get(passengerRoute);
-export const getPassengerById       = (id)    => usersApi.get(`${passengerRoute}/${id}`);
+export const getAllPassengers = () => usersApi.get(passengerRoute);
+export const getPassengerById = (id) => usersApi.get(`${passengerRoute}/${id}`);
 
-export const getAllDrivers           = ()      => usersApi.get(driversRoute);
-export const getDriverById           = (id)    => usersApi.get(`${driversRoute}/${id}`);
-export const getDriverByPassengerId  = (id)    => usersApi.get(`${passengerRoute}/${id}/driver`);
+export const getAllDrivers = () => usersApi.get(driversRoute);
+export const getDriverById = (id) => usersApi.get(`${driversRoute}/${id}`);
+export const getDriverByPassengerId = (id) => usersApi.get(`${passengerRoute}/${id}/driver`);
 
-export const getAllRatings           = ()       => usersApi.get(ratingsRoute);
-export const getRatingById           = (id)     => usersApi.get(`${ratingsRoute}/${id}`);
-export const getRatings              = (params) => usersApi.get(ratingsRoute, { params });
+export const getAllRatings = () => usersApi.get(ratingsRoute);
+export const getRatingById = (id) => usersApi.get(`${ratingsRoute}/${id}`);
+export const getRatings = (params) => usersApi.get(ratingsRoute, { params });
 
-export const getAllRoutes            = (params) => usersApi.get(routesRoute, { params });
-export const getPlaceSuggestions    = (q, field) => usersApi.get(`${routesRoute}/suggestions`, { params: { q, field } });
-export const getRouteById           = (id)     => usersApi.get(`${routesRoute}/${id}`);
-export const getDriverRoutes        = (driverId, params = {}) => usersApi.get(`${driversRoute}/${driverId}/routes`, { params });
+export const getAllRoutes = (params) => usersApi.get(routesRoute, { params });
+export const getPlaceSuggestions = (q, field) => usersApi.get(`${routesRoute}/suggestions`, { params: { q, field } });
+export const getRouteById = (id) => usersApi.get(`${routesRoute}/${id}`);
+export const getDriverRoutes = (driverId, params = {}) => usersApi.get(`${driversRoute}/${driverId}/routes`, { params });
 
-export const getAllReservations      = (params) => usersApi.get(reservationsRoute, { params });
+export const getAllReservations = (params) => usersApi.get(reservationsRoute, { params });
 
 
 // -----------------------------------------------------------------------------------
-// POST
+// ----------------------------------- POST ------------------------------------------
 // -----------------------------------------------------------------------------------
 
 export const postPassenger = ({ email, password, first_name, last_name, birth_date, phone_number, profile_picture }) => {
     const fd = new FormData();
-    fd.append("email",        email);
-    fd.append("password",     password);
-    fd.append("first_name",   first_name);
-    fd.append("last_name",    last_name);
-    fd.append("birth_date",   birth_date);
+    fd.append("email", email);
+    fd.append("password", password);
+    fd.append("first_name", first_name);
+    fd.append("last_name", last_name);
+    fd.append("birth_date", birth_date);
     fd.append("phone_number", phone_number);
-    if (profile_picture) fd.append("profile_picture", profile_picture);
+    if (profile_picture) {
+        fd.append("profile_picture", profile_picture);
+    }
     return usersApi.post(passengerRoute, fd, multipartHeaders);
 };
 
 export const postDriver = ({ email, password, first_name, last_name, birth_date, phone_number, profile_picture, car_model, car_color }) => {
     const fd = new FormData();
-    fd.append("email",        email);
-    fd.append("password",     password);
-    fd.append("first_name",   first_name);
-    fd.append("last_name",    last_name);
-    fd.append("birth_date",   birth_date);
+    fd.append("email", email);
+    fd.append("password", password);
+    fd.append("first_name", first_name);
+    fd.append("last_name", last_name);
+    fd.append("birth_date", birth_date);
     fd.append("phone_number", phone_number);
-    if (profile_picture) fd.append("profile_picture", profile_picture);
+    if (profile_picture) {
+        fd.append("profile_picture", profile_picture);
+    }
     fd.append("car_model", car_model);
-    if (car_color) fd.append("car_color", car_color);
+    if (car_color) {
+        fd.append("car_color", car_color);
+    }
     return usersApi.post(`${driversRoute}/create-new`, fd, multipartHeaders);
 };
 
@@ -116,7 +126,7 @@ export const postReservation = ({ route_id, passenger_id }) =>
 
 
 // -----------------------------------------------------------------------------------
-// PATCH
+// ----------------------------------- PATCH -----------------------------------------
 // -----------------------------------------------------------------------------------
 
 export const patchPassenger = ({ id, profile_picture, clear_picture, ...fields }) =>
@@ -141,16 +151,16 @@ export const patchRoute = ({ id, ...fields }) =>
 
 
 // -----------------------------------------------------------------------------------
-// DELETE
+// ----------------------------------- DELETE ----------------------------------------
 // -----------------------------------------------------------------------------------
 
 export const deletePassenger = (id) => usersApi.delete(`${passengerRoute}/${id}`);
 
-export const deleteDriver    = (id) => usersApi.delete(`${driversRoute}/${id}`);
+export const deleteDriver = (id) => usersApi.delete(`${driversRoute}/${id}`);
 
-export const deleteRating    = (id) => usersApi.delete(`${ratingsRoute}/${id}`);
+export const deleteRating = (id) => usersApi.delete(`${ratingsRoute}/${id}`);
 
-export const deleteRoute     = (id) => usersApi.delete(`${routesRoute}/${id}`);
+export const deleteRoute = (id) => usersApi.delete(`${routesRoute}/${id}`);
 
 // Passenger cancels their own single reservation
 export const deleteReservation = ({ route_id, passenger_id }) =>

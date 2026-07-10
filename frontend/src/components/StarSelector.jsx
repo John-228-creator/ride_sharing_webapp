@@ -1,6 +1,7 @@
 import { Star } from "lucide-react";
 
 /** Interactive 1-5 star selector used in rating forms. */
+
 const StarSelector = ({ value, onChange }) => (
     <div className="star-selector">
         {[1, 2, 3, 4, 5].map(n => (

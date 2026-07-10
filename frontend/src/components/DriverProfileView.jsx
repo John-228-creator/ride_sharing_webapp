@@ -25,12 +25,13 @@ export const StarRow = ({ avg, count }) => {
 /**
  * Shared driver profile layout used by ProfilePage and DriverProfilePage.
  * Props:
- *   driver          - driver object from API
- *   ratings         - array of rating objects
- *   avgRating       - number | null
- *   title           - page heading string
+ *   driver - driver object from API
+ *   ratings - array of rating objects
+ *   avgRating - number | null
+ *   title - page heading string
  *   infoCardActions - optional JSX at the bottom of the info card
  */
+
 const DriverProfileView = ({ driver, ratings, avgRating, title, infoCardActions }) => (
     <>
         <h1 className="form-page-title">{title}</h1>

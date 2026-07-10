@@ -52,10 +52,10 @@ async def passenger_form_update(
     # Passing profile_picture=None into PassengerUpdate marks it as explicitly
     # set, so model_dump(exclude_unset=True) includes it and the DB writes NULL.
     data: dict[str, object] = {k: v for k, v in {
-        "password":     password,
-        "first_name":   first_name,
-        "last_name":    last_name,
-        "birth_date":   birth_date,
+        "password": password,
+        "first_name": first_name,
+        "last_name": last_name,
+        "birth_date": birth_date,
         "phone_number": phone_number,
     }.items() if v is not None}
 

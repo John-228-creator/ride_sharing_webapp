@@ -132,9 +132,6 @@ def deleteDriver(passenger_id: int) -> int:
     if not Driver.get_or_none(Driver.passenger == passenger_id):
         raise HTTPException(status_code=404, detail="Driver not found")
 
-    # A driver IS a passenger: delete the Passenger row.
-    # The FK on Driver has on_delete='CASCADE', so the Driver row is
-    # removed automatically: no need to delete it separately.
     deleted = Passenger.delete().where(Passenger.id == passenger_id).execute()
     if deleted == 0:
         raise HTTPException(status_code=404, detail="Driver not found")

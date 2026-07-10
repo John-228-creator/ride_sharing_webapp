@@ -1,6 +1,6 @@
-/* ------------------------------------------------------------------ */
-/* RouteMapModal   full-route map overlay                              */
-/* ------------------------------------------------------------------ */
+/* ------------------------------------ */
+/* RouteMapModal full-route map overlay */
+/* ------------------------------------ */
 
 .route-modal-overlay {
     position: fixed;
@@ -62,7 +62,10 @@
     align-items: center;
     transition: color 0.15s ease, background 0.15s ease;
 }
-.route-modal-close:hover { color: var(--text); background: rgba(255,255,255,0.07); }
+.route-modal-close:hover {
+    color: var(--text);
+    background: rgba(255,255,255,0.07);
+}
 
 .route-modal-map-wrap {
     width: 100%;
@@ -96,7 +99,7 @@
 .route-modal-map .leaflet-tile-pane {
     filter: brightness(0.88) saturate(0.9);
 }
-/* ── RoutePathPicker error state ─────────────────────────── */
+/* RoutePathPicker error state */
 .rpp-error-box {
     background: color-mix(in srgb, #f87171 8%, var(--surface));
     border: 1px solid color-mix(in srgb, #f87171 40%, transparent);
@@ -118,7 +121,9 @@
     cursor: pointer;
     transition: opacity 0.15s;
 }
-.rpp-action-btn:hover { opacity: 0.85; }
+.rpp-action-btn:hover {
+    opacity: 0.85;
+}
 
 .rpp-action-btn--ghost {
     background: transparent;

@@ -18,7 +18,7 @@ async def get_ratings(
     _: Passenger = Depends(require_passenger),
 ):
     data = getRatings(params)
-    msg  = "Rating(s) retrieved successfully" if data and len(data) > 0 else "No rating found"
+    msg = "Rating(s) retrieved successfully" if data and len(data) > 0 else "No rating found"
     return ok(data, msg)
 
 

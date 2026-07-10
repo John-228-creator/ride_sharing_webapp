@@ -7,17 +7,19 @@ import DriverAvatar from "./DriverAvatar.jsx";
 import RatingForm from "./RatingForm.jsx";
 import StatusMessage from "./ui/StatusMessage.jsx";
 
+
 /**
  * mode:
- *   "active"  - future departure  -> Cancel button
+ *   "active" - future departure  -> Cancel button
  *   "enroute" - started, not ended -> no buttons
- *   "past"    - finished           -> Rating button
+ *   "past" - finished -> Rating button
  */
+
 const ReservationCard = ({ route, driver, avgRating, myRating: initialMyRating, passengerId, mode, onCancelled, onRatingChange }) => {
-    const [myRating,   setMyRating]   = useState(initialMyRating ?? null);
+    const [myRating, setMyRating] = useState(initialMyRating ?? null);
     const [showRating, setShowRating] = useState(false);
-    const [cancelMsg,  setCancelMsg]  = useState(null);
-    const [cancelOk,   setCancelOk]   = useState(null);
+    const [cancelMsg, setCancelMsg] = useState(null);
+    const [cancelOk, setCancelOk] = useState(null);
 
     const duration = formatDuration(route.departure_time, route.destination_time);
 
@@ -63,11 +65,19 @@ const ReservationCard = ({ route, driver, avgRating, myRating: initialMyRating, 
             <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
                 {/* Left: route + driver */}
                 <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "8px" }}>
-                    <RoutePlaces departure={route.departure_place} destination={route.destination_place} arrow={<ArrowRight size={16} />} />
+                    <RoutePlaces
+                        departure={route.departure_place}
+                        destination={route.destination_place}
+                        arrow={<ArrowRight size={16} />}
+                    />
+
                     {duration && <span className="route-duration icon-label"><Timer size={13} /> {duration}</span>}
+
                     <RouteDetails route={route} showSeats={false} />
+
                     <div className="route-driver">
                         <DriverAvatar driver={driver} avgRating={avgRating} driverId={driver?.driver_id} />
+
                         {driver?.car_model && (
                             <span className="driver-car" style={{ paddingLeft: "50px" }}>
                                 {driver.car_model}{driver.car_color ? ` - ${driver.car_color}` : ""}
@@ -81,15 +91,28 @@ const ReservationCard = ({ route, driver, avgRating, myRating: initialMyRating, 
                     <div className="btn-group" style={{ flexShrink: 0, borderLeft: "1px solid var(--border)", paddingLeft: "16px" }}>
                         {mode === "active" && (
                             cancelMsg
-                                ? <StatusMessage ok={cancelOk} msg={cancelMsg} style={{ margin: 0, fontSize: "0.82rem", textAlign: "center" }} />
+                                ? <StatusMessage
+                                    ok={cancelOk}
+                                    msg={cancelMsg}
+                                    style={{ margin: 0, fontSize: "0.82rem", textAlign: "center" }}
+                                />
                                 : <button className="delete-passenger-button" onClick={handleCancel}>Anuleaza</button>
                         )}
 
                         {mode === "past" && !showRating && (
                             myRating ? (
                                 <div className="btn-group">
-                                    <button className="update-passenger-button" onClick={() => setShowRating(true)}>Editeaza</button>
-                                    <button className="avatar-btn avatar-btn-cancel" onClick={handleDeleteRating}>Sterge</button>
+                                    <button className="update-passenger-button" onClick={
+                                        () => setShowRating(true)
+                                    }>
+                                        Editeaza
+                                    </button>
+                                    <button
+                                        className="avatar-btn avatar-btn-cancel"
+                                        onClick={handleDeleteRating}
+                                    >
+                                        Sterge
+                                    </button>
                                 </div>
                             ) : (
                                 <button className="update-passenger-button" onClick={() => setShowRating(true)}>
@@ -99,7 +122,11 @@ const ReservationCard = ({ route, driver, avgRating, myRating: initialMyRating, 
                         )}
 
                         {cancelMsg && mode === "past" && (
-                            <StatusMessage ok={cancelOk} msg={cancelMsg} style={{ margin: 0, fontSize: "0.82rem", textAlign: "center" }} />
+                            <StatusMessage
+                                ok={cancelOk}
+                                msg={cancelMsg}
+                                style={{ margin: 0, fontSize: "0.82rem", textAlign: "center" }}
+                            />
                         )}
                     </div>
                 )}
@@ -110,8 +137,12 @@ const ReservationCard = ({ route, driver, avgRating, myRating: initialMyRating, 
                 <div className="existing-rating">
                     <span>Recenzia ta: </span>
                     <span className="stars">
-                        {Array.from({ length: myRating.rating },     (_, i) => <Star key={`f${i}`} size={13} fill="#f5a623" stroke="#f5a623" />)}
-                        {Array.from({ length: 5 - myRating.rating }, (_, i) => <Star key={`e${i}`} size={13} fill="none"    stroke="#888"    />)}
+
+                        {Array.from({ length: myRating.rating }, (_, i) =>
+                            <Star key={`f${i}`} size={13} fill="#f5a623" stroke="#f5a623" />)}
+                        {Array.from({ length: 5 - myRating.rating }, (_, i) =>
+                            <Star key={`e${i}`} size={13} fill="none" stroke="#888" />)}
+
                     </span>
                     {myRating.description && <span className="rating-desc">"{myRating.description}"</span>}
                 </div>

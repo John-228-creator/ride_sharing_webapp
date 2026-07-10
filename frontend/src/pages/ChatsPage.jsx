@@ -5,11 +5,12 @@ import { isLoggedAsUser } from "../utils/auth.js";
 import UserChatCard from "../components/UserChatCard.jsx";
 import "../styles/Chat.css";
 
+
 const ChatsPage = () => {
     const navigate = useNavigate();
     const [conversations, setConversations] = useState([]);
-    const [loading,       setLoading]       = useState(true);
-    const [error,         setError]         = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         if (!isLoggedAsUser()) { navigate("/login"); return; }
@@ -25,7 +26,7 @@ const ChatsPage = () => {
             <h1 style={{ margin: "40px 5% 20px" }}>Conversatii</h1>
 
             {loading && <p className="page-status">Se incarca...</p>}
-            {error   && <p className="error-msg" style={{ margin: "0 5%" }}>{error}</p>}
+            {error  && <p className="error-msg" style={{ margin: "0 5%" }}>{error}</p>}
 
             {!loading && !error && conversations.length === 0 && (
                 <p className="page-status">

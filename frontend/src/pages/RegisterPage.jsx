@@ -17,6 +17,7 @@ const RegisterPage = () => {
                 >
                     Pasager
                 </button>
+
                 <button
                     type="button"
                     className={`register-tab ${tab === "driver" ? "register-tab-active" : ""}`}

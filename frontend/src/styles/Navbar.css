@@ -1,13 +1,12 @@
-/* ===========================================================
-   Navbar
-   =========================================================== */
+/* Navbar */
+
 .navbar {
     width: 100%;
     background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #1a1a2e 100%);
     border-bottom: 1px solid rgba(76,110,245,0.18);
 }
 
-/* -- Mobile first ------------------------------------------- */
+/* Mobile first */
 .navbar-top {
     display: flex;
     flex-direction: column;
@@ -73,7 +72,7 @@
     background: var(--primary-h);
 }
 
-/* -- Profile avatar button -------------------------------- */
+/* Profile avatar button */
 .navbar-avatar-btn {
     width: 36px !important;
     height: 36px !important;
@@ -112,7 +111,7 @@
     pointer-events: none;
 }
 
-/* -- Desktop ------------------------------------------------ */
+/* Desktop */
 @media (min-width: 800px) {
     .navbar-top {
         display: grid;
@@ -122,7 +121,19 @@
         gap: 0;
     }
 
-    .navbar-links   { grid-column: 1; justify-self: start; gap: 4px; }
-    .navbar-title   { grid-column: 2; justify-self: center; font-size: 1.35rem; }
-    .navbar-actions { grid-column: 3; justify-self: end; gap: 10px; }
+    .navbar-links   {
+        grid-column: 1;
+        justify-self: start;
+        gap: 4px;
+    }
+    .navbar-title {
+        grid-column: 2;
+        justify-self: center;
+        font-size: 1.35rem;
+    }
+    .navbar-actions {
+        grid-column: 3;
+        justify-self: end;
+        gap: 10px;
+    }
 }

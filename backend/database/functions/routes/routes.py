@@ -1,35 +1,10 @@
 from datetime import datetime
 from typing import List
-
 from fastapi import HTTPException
 from peewee import DoesNotExist, IntegrityError, SQL
 
 from database.structure import Routes, Driver
-from database.pydantic_models import (
-    RoutesCreate,
-    RoutesUpdate,
-    RoutesQuery,
-    RoutesOut,
-)
-
-
-# -------------------------------------------------------------------------
-# ------------------------ Haversine helper -------------------------------
-# -------------------------------------------------------------------------
-
-def _haversine_where(lat_col: str, lng_col: str, lat: float, lng: float, radius_km: float):
-    """
-    Returns a raw parameterised SQL expression for Peewee .where() that is
-    true when the row's (lat_col, lng_col) is within radius_km of (lat, lng).
-    """
-    sql = (
-        f"(6371 * 2 * ASIN(SQRT("
-        f"  POWER(SIN(RADIANS(({lat_col} - %s) / 2)), 2) +"
-        f"  COS(RADIANS(%s)) * COS(RADIANS({lat_col})) *"
-        f"  POWER(SIN(RADIANS(({lng_col} - %s) / 2)), 2)"
-        f"))) <= %s"
-    )
-    return SQL(sql, [lat, lat, lng, radius_km])
+from database.pydantic_models import RoutesCreate, RoutesUpdate, RoutesQuery, RoutesOut
 
 
 # -------------------------------------------------------------------------
@@ -45,7 +20,7 @@ def getRoutesById(id: int) -> RoutesOut:
 
 
 def getRoutes(params: RoutesQuery) -> List[RoutesOut]:
-    query  = Routes.select()
+    query = Routes.select()
     radius = params.radius_km or 30.0
 
     if params.id is not None:
@@ -90,24 +65,6 @@ def getRoutes(params: RoutesQuery) -> List[RoutesOut]:
         query = query.where(Routes.seats >= params.seats)
 
     return [RoutesOut.model_validate(route) for route in query]
-
-
-# -------------------------------------------------------------------------
-# --------------------- Place label autocomplete --------------------------
-# -------------------------------------------------------------------------
-
-def getPlaceSuggestions(q: str, field: str) -> List[str]:
-    """
-    Return up to 8 distinct place labels from existing routes whose
-    departure_place or destination_place contains the query string.
-    """
-    if field not in ("departure", "destination"):
-        raise HTTPException(status_code=422, detail="field must be 'departure' or 'destination'")
-
-    col = Routes.departure_place if field == "departure" else Routes.destination_place
-
-    rows = ( Routes.select(col).where(col.contains(q)).tuples().distinct().limit(8) )
-    return [row[0] for row in rows]
 
 
 # -------------------------------------------------------------------------
@@ -181,3 +138,44 @@ def deleteRoutes(route_id: int, driver_id: int) -> int:
         raise HTTPException(status_code=404, detail="Route not found")
 
     return deleted
+
+
+# ------------------------------------------------------------------------------------------------
+# ------------------------------------- MISCELLANEOUS --------------------------------------------
+# ------------------------------------------------------------------------------------------------
+
+# -------------------------------------------------------------------------
+# --------------------- Place label autocomplete --------------------------
+# -------------------------------------------------------------------------
+
+def getPlaceSuggestions(q: str, field: str) -> List[str]:
+    """
+    Return up to 8 distinct place labels from existing routes whose
+    departure_place or destination_place contains the query string.
+    """
+    if field not in ("departure", "destination"):
+        raise HTTPException(status_code=422, detail="field must be 'departure' or 'destination'")
+
+    col = Routes.departure_place if field == "departure" else Routes.destination_place
+
+    rows = ( Routes.select(col).where(col.contains(q)).tuples().distinct().limit(8) )
+    return [row[0] for row in rows]
+
+
+# -------------------------------------------------------------------------
+# ------------------------ Haversine helper -------------------------------
+# -------------------------------------------------------------------------
+
+def _haversine_where(lat_col: str, lng_col: str, lat: float, lng: float, radius_km: float):
+    """
+    Returns a raw parameterised SQL expression for Peewee .where() that is
+    true when the row's (lat_col, lng_col) is within radius_km of (lat, lng).
+    """
+    sql = (
+        f"(6371 * 2 * ASIN(SQRT("
+        f"  POWER(SIN(RADIANS(({lat_col} - %s) / 2)), 2) +"
+        f"  COS(RADIANS(%s)) * COS(RADIANS({lat_col})) *"
+        f"  POWER(SIN(RADIANS(({lng_col} - %s) / 2)), 2)"
+        f"))) <= %s"
+    )
+    return SQL(sql, [lat, lat, lng, radius_km])

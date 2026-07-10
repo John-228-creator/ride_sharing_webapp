@@ -5,6 +5,7 @@ import { Check, X } from "lucide-react";
  * Props: ok (bool|null), msg (string), style (optional)
  * When ok is null, renders nothing.
  */
+
 const StatusMessage = ({ ok, msg, style = {}, className = "" }) => {
     if (ok === null || ok === undefined || !msg) return null;
     return (

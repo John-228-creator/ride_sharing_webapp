@@ -6,15 +6,19 @@ import { pinIcon } from "../utils/mapUtils.js";
 import { getPlaceSuggestions } from "../api/users.js";
 import "../styles/LocationPicker.css";
 
+
 const ROMANIA_CENTER = [45.9432, 24.9668];
-const ZOOM_COUNTRY   = 7;
-const ZOOM_STREET    = 14;
+const ZOOM_COUNTRY= 7;
+const ZOOM_STREET = 14;
 
 const MapController = ({ center, zoom }) => {
-    const map   = useMap();
+    const map = useMap();
     const first = useRef(true);
     useEffect(() => {
-        if (first.current) { first.current = false; return; }
+        if (first.current) {
+            first.current = false;
+            return;
+        }
         if (center) map.setView(center, zoom, { animate: true, duration: 0.5 });
     }, [center, zoom, map]);
     return null;
@@ -25,26 +29,19 @@ const ClickHandler = ({ onClick }) => {
     return null;
 };
 
-/**
- * LocationPicker
- * Props:
- *   label    - string shown above the input
- *   value    - { label, lat?, lng? } | null
- *   onChange - called with { label, lat, lng } | null
- *   field    - "departure" | "destination"
- */
+
 const LocationPicker = ({ label, value, onChange, field = "departure" }) => {
     const initPos = value?.lat != null ? [value.lat, value.lng] : null;
 
-    const [text,        setText]        = useState(value?.label ?? "");
-    const [pos,         setPos]         = useState(initPos);
-    const [showMap,     setShowMap]     = useState(false);
+    const [text, setText] = useState(value?.label ?? "");
+    const [pos, setPos] = useState(initPos);
+    const [showMap, setShowMap] = useState(false);
     const [suggestions, setSuggestions] = useState([]);
-    const [showSugg,    setShowSugg]    = useState(false);
-    const [loading,     setLoading]     = useState(false);
+    const [showSugg, setShowSugg] = useState(false);
+    const [loading, setLoading] = useState(false);
     const debounceRef = useRef(null);
-    const wrapRef     = useRef(null);
-    const inputRef    = useRef(null);
+    const wrapRef = useRef(null);
+    const inputRef = useRef(null);
 
     // Close suggestions on outside click
     useEffect(() => {
@@ -57,7 +54,9 @@ const LocationPicker = ({ label, value, onChange, field = "departure" }) => {
 
     const fetchSuggestions = useCallback(async (query) => {
         if (!query.trim() || query.trim().length < 2) {
-            setSuggestions([]); setShowSugg(false); return;
+            setSuggestions([]);
+            setShowSugg(false);
+            return;
         }
         setLoading(true);
         try {
@@ -79,7 +78,7 @@ const LocationPicker = ({ label, value, onChange, field = "departure" }) => {
 
             const dbLabels = new Set(dbItems.map(d => d.label.toLowerCase()));
             const filtered = nomItems.filter(n => !dbLabels.has(n.label.toLowerCase()));
-            const merged   = [...dbItems, ...filtered];
+            const merged = [...dbItems, ...filtered];
 
             setSuggestions(merged);
             setShowSugg(merged.length > 0);
@@ -91,14 +90,16 @@ const LocationPicker = ({ label, value, onChange, field = "departure" }) => {
     const reverseGeocode = useCallback(async (lat, lng) => {
         setLoading(true);
         try {
-            const res  = await fetch(
+            const res = await fetch(
                 `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`,
                 { headers: { "Accept-Language": "ro", "User-Agent": "carpooling-app/1.0" } }
             );
             const data = await res.json();
-            const lbl  = data.display_name ?? `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
-            setText(lbl); setPos([lat, lng]);
-            setSuggestions([]); setShowSugg(false);
+            const lbl = data.display_name ?? `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+            setText(lbl);
+            setPos([lat, lng]);
+            setSuggestions([]);
+            setShowSugg(false);
             setShowMap(false);
             onChange({ label: lbl, lat, lng });
         } catch {
@@ -116,18 +117,30 @@ const LocationPicker = ({ label, value, onChange, field = "departure" }) => {
         setText(val);
         onChange(val.trim() ? { label: val } : null);
         clearTimeout(debounceRef.current);
-        if (val.trim().length < 2) { setSuggestions([]); setShowSugg(false); return; }
+
+        if (val.trim().length < 2) {
+            setSuggestions([]);
+            setShowSugg(false);
+            return;
+        }
         debounceRef.current = setTimeout(() => fetchSuggestions(val), 350);
     };
 
     const handleKeyDown = (e) => {
-        if (e.key === "Enter") { e.preventDefault(); clearTimeout(debounceRef.current); fetchSuggestions(text); }
+        if (e.key === "Enter") {
+            e.preventDefault();
+            clearTimeout(debounceRef.current);
+            fetchSuggestions(text);
+        }
     };
 
     const selectSuggestion = (s) => {
         setText(s.label);
-        if (s.lat != null) setPos([s.lat, s.lng]);
-        setSuggestions([]); setShowSugg(false);
+        if (s.lat != null) {
+            setPos([s.lat, s.lng]);
+        }
+        setSuggestions([]);
+        setShowSugg(false);
         setShowMap(false);
         onChange(s.lat != null ? { label: s.label, lat: s.lat, lng: s.lng } : { label: s.label });
     };
@@ -139,22 +152,37 @@ const LocationPicker = ({ label, value, onChange, field = "departure" }) => {
         onChange(null);
     };
 
-    const handleMapClick   = useCallback((e) => reverseGeocode(e.latlng.lat, e.latlng.lng), [reverseGeocode]);
-    const handleMarkerDrag = useCallback((e) => { const { lat, lng } = e.target.getLatLng(); reverseGeocode(lat, lng); }, [reverseGeocode]);
+    const handleMapClick = useCallback((e) =>
+        reverseGeocode(e.latlng.lat, e.latlng.lng), [reverseGeocode]);
+    const handleMarkerDrag = useCallback((e) => {
+        const { lat, lng } = e.target.getLatLng();
+        reverseGeocode(lat, lng);
+        }, [reverseGeocode]
+    );
 
     return (
         <div className="location-picker" ref={wrapRef}>
             {label && <label className="form-label">{label}</label>}
 
             <div className="lp-input-wrap">
-                <Search size={14} className="lp-search-icon lp-search-icon--btn" onClick={() => { inputRef.current?.focus(); fetchSuggestions(text || " "); }} />
+                <Search
+                    size={14}
+                    className="lp-search-icon lp-search-icon--btn"
+                    onClick={() => {
+                        inputRef.current?.focus();
+                        fetchSuggestions(text || " ");
+                    }}
+                />
                 <input
                     ref={inputRef}
                     className="lp-input"
                     value={text}
                     onChange={handleChange}
                     onKeyDown={handleKeyDown}
-                    onFocus={() => { fetchSuggestions(text || " "); suggestions.length > 0 && setShowSugg(true); }}
+                    onFocus={() => {
+                        fetchSuggestions(text || " ");
+                        suggestions.length > 0 && setShowSugg(true);
+                    }}
                     placeholder="Scrie sau alege pe harta..."
                     autoComplete="off"
                 />
@@ -186,7 +214,13 @@ const LocationPicker = ({ label, value, onChange, field = "departure" }) => {
                                     <div className="lp-divider">Nominatim</div>
                                 )}
                                 <div className="lp-suggestion" onMouseDown={() => selectSuggestion(s)}>
-                                    <MapPin size={12} style={{ flexShrink: 0, marginTop: 2, opacity: 0.55, color: s.source === "db" ? "var(--primary)" : "inherit" }} />
+                                    <MapPin
+                                        size={12}
+                                        style={{
+                                            flexShrink: 0, marginTop: 2, opacity: 0.55,
+                                            color: s.source === "db" ? "var(--primary)" : "inherit"
+                                        }}
+                                    />
                                     <span>{s.label}</span>
                                 </div>
                             </li>
@@ -198,7 +232,10 @@ const LocationPicker = ({ label, value, onChange, field = "departure" }) => {
             {showMap && (
                 <div className="lp-map-wrap">
                     <MapContainer center={pos ?? ROMANIA_CENTER} zoom={pos ? ZOOM_STREET : ZOOM_COUNTRY} className="lp-map" attributionControl>
-                        <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' />
+                        <TileLayer
+                            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                        />
                         {pos && <Marker position={pos} icon={pinIcon()} draggable eventHandlers={{ dragend: handleMarkerDrag }} />}
                         <MapController center={pos ?? ROMANIA_CENTER} zoom={pos ? ZOOM_STREET : ZOOM_COUNTRY} />
                         <ClickHandler onClick={handleMapClick} />

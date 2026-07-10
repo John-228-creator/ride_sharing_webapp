@@ -8,9 +8,10 @@ import useChat from "../hooks/useChat.js";
 import ChatWindow from "../components/ChatWindow.jsx";
 import "../styles/Chat.css";
 
+
 const ChatPage = () => {
     const { userId }  = useParams();
-    const navigate    = useNavigate();
+    const navigate = useNavigate();
     const otherUserId = parseInt(userId, 10);
 
     const [otherUser, setOtherUser] = useState(null);
@@ -23,7 +24,7 @@ const ChatPage = () => {
             .catch(() => {});
     }, [otherUserId]);
 
-    const src      = getAvatarSrc(otherUser?.profile_picture);
+    const src = getAvatarSrc(otherUser?.profile_picture);
     const initials = getInitials(otherUser?.first_name, otherUser?.last_name);
 
     return (

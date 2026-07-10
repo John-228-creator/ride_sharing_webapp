@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Send, WifiOff, CheckCheck } from "lucide-react";
 import { getStoredAuth } from "../utils/auth.js";
 
+
 const formatTime = (ts) =>
     new Date(ts).toLocaleString("ro-RO", {
         hour: "2-digit", minute: "2-digit", day: "2-digit", month: "short",
@@ -10,16 +11,17 @@ const formatTime = (ts) =>
 /**
  * Scrollable bubble list + input row.
  * Props:
- *   messages  - MessageOut[]
- *   send      - (text: string) => boolean
+ *   messages - MessageOut[]
+ *   send - (text: string) => boolean
  *   connected - boolean (current user's socket)
- *   error     - string | null
+ *   error - string | null
  */
+
 const ChatWindow = ({ messages, send, connected, error }) => {
     const { passengerId } = getStoredAuth();
-    const myId            = parseInt(passengerId, 10);
+    const myId  = parseInt(passengerId, 10);
     const [text, setText] = useState("");
-    const bottomRef       = useRef(null);
+    const bottomRef = useRef(null);
 
     useEffect(() => {
         bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -61,7 +63,7 @@ const ChatWindow = ({ messages, send, connected, error }) => {
                                 {msg.content}
                                 <div className="chat-bubble-meta">
                                     <span className="chat-bubble-time">{formatTime(msg.timestamp)}</span>
-                                    {/* Seen tick — only on the last message I sent that was read */}
+                                    {/* Seen tick - only on the last message I sent that was read */}
                                     {isLastRead && (
                                         <span className="chat-seen-tick" title="Vazut">
                                             <CheckCheck size={11} />
